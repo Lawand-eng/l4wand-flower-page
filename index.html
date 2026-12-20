@@ -21,7 +21,7 @@
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIxMyIgcj0iMTEiIGZpbGw9IiNFODgyOUYiLz4KICA8Y2lyY2xlIGN4PSI1MSIgY3k9IjI2IiByPSIxMSIgZmlsbD0iI0YzQUZDMCIvPgogIDxjaXJjbGUgY3g9IjQ0IiBjeT0iNDgiIHI9IjExIiBmaWxsPSIjRTg4MjlGIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSI0OCIgcj0iMTEiIGZpbGw9IiNGM0FGQzAiLz4KICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjI2IiByPSIxMSIgZmlsbD0iI0U4ODI5RiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzEiIHI9IjEyIiBmaWxsPSIjRkZCNTJFIi8+Cjwvc3ZnPgo=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#F7E8C4;
@@ -115,27 +115,50 @@
     .butterfly{width:44px;height:38px;}
   }
 
+  /* ---------- Text: one family (Vazirmatn, full Kurdish support), clear sizes ---------- */
   h1.title{
-    font-family:'Lalezar','Vazirmatn',sans-serif;
-    font-size:clamp(1.8rem, 7vw, 2.6rem);
-    line-height:1.15;
-    color:#4A2E1E;
-    margin: 0 0 2px;
-    font-weight:400;
-    letter-spacing:0.3px;
+    font-family:'Vazirmatn', sans-serif;
+    font-size:clamp(2rem, 7vw, 2.9rem);
+    font-weight:900;
+    line-height:1.1;
+    letter-spacing:-0.01em;
+    color:#3B2418;
+    margin:0 0 6px;
+    padding:0 16px;
+    text-align:center;
     position:relative; z-index:4;
-    text-shadow: 0 2px 8px rgba(255,255,255,0.4);
+    text-shadow: 0 2px 12px rgba(255,240,220,0.7);
   }
   .bio{
-    font-size:clamp(0.95rem, 3.6vw, 1.1rem);
-    font-weight:600;
-    color:#5A3828;
-    margin:0 0 6px;
+    font-size:clamp(1rem, 3.6vw, 1.12rem);
+    font-weight:500;
+    color:#6B4433;
+    margin:0 0 14px;
+    padding:0 16px;
+    text-align:center;
     position:relative; z-index:4;
-    text-shadow: 0 1px 4px rgba(255,255,255,0.35);
+    text-shadow: 0 1px 6px rgba(255,240,220,0.7);
   }
   .bio:empty{ display:none; }
-  .subtitle{ font-size:0.85rem; color:#6B4433; margin:0 0 8px; position:relative; z-index:4; text-shadow: 0 1px 4px rgba(255,255,255,0.3); }
+  /* soft frosted pills, so small text stays readable over the sky and the grass */
+  .subtitle, .hint{
+    display:inline-block;
+    max-width:calc(100vw - 32px);
+    padding:6px 16px;
+    border-radius:999px;
+    background:rgba(255,248,238,0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border:1px solid rgba(255,255,255,0.55);
+    box-shadow: 0 2px 10px rgba(74,46,30,0.08);
+    color:#5A3828;
+    font-size:0.88rem;
+    font-weight:500;
+    line-height:1.6;
+    text-align:center;
+    position:relative; z-index:4;
+  }
+  .subtitle{ margin:0 0 6px; }
 
   /* ---------- Flower stage: a query container so every child
      below can size itself as a % of the flower's own width (cqw)
@@ -368,7 +391,7 @@
   .petal-label .pl-logo svg{ width:68%; height:68%; display:block; }
   .petal-label .pl-extra{ color:#C4567A; font-weight:600; font-size:0.82rem; }
 
-  .hint{ margin-top:10px; font-size:0.82rem; color: #6B4433; opacity:0.9; position:relative; z-index:4; text-shadow: 0 1px 4px rgba(255,255,255,0.3); text-align:center; padding:0 16px; }
+  .hint{ margin-top:12px; font-size:0.8rem; }
 
   .overlay{ position:fixed; inset:0; background: rgba(11,37,69,0.55); backdrop-filter: blur(3px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
   .overlay.show{ display:flex; }
@@ -459,11 +482,17 @@ body.dark-mode .scene-bg .sun{
   animation: moon-pulse 6s ease-in-out infinite;
 }
 body.dark-mode h1.title,
-body.dark-mode .bio,
+body.dark-mode .bio{
+  color:#F6EDDD;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+}
+body.dark-mode .bio{ color:#D9CBE6; }
 body.dark-mode .subtitle,
 body.dark-mode .hint{
   color:#F0E6D2;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+  background:rgba(10,27,53,0.55);
+  border-color:rgba(240,230,210,0.14);
+  box-shadow:none;
 }
 body.dark-mode .icon-btn{
   background: rgba(10,27,53,0.65);
@@ -679,9 +708,58 @@ body.dark-mode .scene-bg .sun{
   100%{ opacity:0; transform: rotate(var(--a)) translateX(-420px); }
 }
 
-/* ==================== Sheep you can click ==================== */
-.sheep{ cursor:pointer; }
-.sheep-body{ transform-box: fill-box; transform-origin: 50% 100%; }
+/* ==================== The flock and the shepherd ==================== */
+.sheep, .shepherd{ cursor:pointer; }
+.sheep-body, .shepherd-body{ transform-box: fill-box; transform-origin: 50% 100%; }
+/* heads dip down to graze, each sheep at its own pace */
+.sheep-head{
+  transform-box: fill-box; transform-origin: 85% 55%;
+  animation: graze var(--gd, 8s) ease-in-out var(--gdel, 0s) infinite;
+}
+@keyframes graze{
+  0%, 30%  { transform: rotate(0deg); }
+  40%      { transform: rotate(-30deg); }
+  46%      { transform: rotate(-26deg); }
+  52%      { transform: rotate(-30deg); }
+  58%      { transform: rotate(-26deg); }
+  66%, 72% { transform: rotate(-30deg); }
+  82%,100% { transform: rotate(0deg); }
+}
+/* the lamb gives a little hop now and then */
+.sheep.lamb .sheep-body{ animation: lamb-hop 5.5s ease-in-out 2s infinite; }
+@keyframes lamb-hop{
+  0%, 86%, 100% { transform: translateY(0); }
+  90% { transform: translateY(-12px) rotate(-4deg); }
+  94% { transform: translateY(0); }
+}
+/* walking: legs swing, body bobs, head comes up from the grass */
+.leg{ transform-box: fill-box; transform-origin: 50% 0; }
+.sheep.walking .leg{ animation: leg-swing 0.45s ease-in-out infinite alternate; }
+.sheep.walking .leg.b{ animation-delay: -0.225s; }
+@keyframes leg-swing{ from{ transform: rotate(-16deg); } to{ transform: rotate(16deg); } }
+.sheep.walking .sheep-body{ animation: walk-bob 0.45s ease-in-out infinite alternate; }
+.sheep.walking .sheep-head{ animation: none; }
+@keyframes walk-bob{ from{ transform: translateY(0); } to{ transform: translateY(-2.5px); } }
+.shepherd-body{ animation: breathe 4s ease-in-out infinite; }
+.shepherd.walking .shepherd-body{ animation: walk-bob 0.5s ease-in-out infinite alternate; }
+@keyframes breathe{ 0%,100%{ transform: scale(1,1); } 50%{ transform: scale(1.008,1.014); } }
+.shimshal{ opacity:0; transition: opacity 250ms ease; }
+.shepherd.playing .shimshal{ opacity:1; }
+.shepherd.playing .mouth{ opacity:0; }
+.shepherd.playing .shepherd-body{ animation: sway-play 1.2s ease-in-out infinite; }
+@keyframes sway-play{ 0%,100%{ transform: rotate(-2deg); } 50%{ transform: rotate(2deg); } }
+.music-note{
+  position:fixed; z-index:95; pointer-events:none;
+  font-size:1.3rem; color:#5A3828;
+  text-shadow: 0 1px 4px rgba(255,255,255,0.8);
+  animation: note-float 2.2s ease-out forwards;
+}
+body.dark-mode .music-note{ color:#F6EDDD; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+@keyframes note-float{
+  0%  { opacity:0; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+  15% { opacity:1; }
+  100%{ opacity:0; transform: translate(var(--nx), -80px) scale(1.1) rotate(var(--nr)); }
+}
 .sheep.jump .sheep-body{ animation: sheep-jump 650ms cubic-bezier(.3,.7,.4,1); }
 @keyframes sheep-jump{
   0%  { transform: translateY(0) scale(1, 1); }
@@ -798,21 +876,60 @@ body.dark-mode .scene-bg .sun{
       <circle class="tree-leaf light" cx="0" cy="345" r="58"/>
     </g>
 
-    <!-- sheep, grazing beside the tree: click it -->
-    <g class="sheep" id="sheep" transform="translate(300,455)">
-     <g class="sheep-body">
-      <ellipse cx="6" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
-      <ellipse cx="44" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
-      <ellipse cx="-30" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
-      <ellipse cx="82" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
-      <ellipse cx="26" cy="-22" rx="52" ry="30" fill="#FBF3E2"/>
-      <circle cx="-18" cy="-32" r="24" fill="#FBF3E2"/>
-      <circle cx="18" cy="-40" r="22" fill="#FBF3E2"/>
-      <circle cx="52" cy="-38" r="24" fill="#FBF3E2"/>
-      <circle cx="78" cy="-24" r="20" fill="#FBF3E2"/>
-      <ellipse cx="-46" cy="-24" rx="18" ry="15" fill="#3E2A3D"/>
-      <ellipse cx="-58" cy="-34" rx="7" ry="10" fill="#3E2A3D"/>
-      <ellipse cx="-52" cy="-14" rx="6" ry="9" fill="#3E2A3D"/>
+    <!-- the flock: grazing sheep and a lamb (drawn by JS); click one -->
+    <g id="flock"></g>
+
+    <!-- a Kurdish shepherd: white klash shoes, wide şal û şapik trousers, sash,
+         jamana on his head and a crook; click him and he plays the shimshal -->
+    <defs>
+      <pattern id="jamanaPat" width="4" height="4" patternUnits="userSpaceOnUse">
+        <rect width="4" height="4" fill="#F4EEE2"/>
+        <rect width="2" height="2" fill="#B8372E"/>
+        <rect x="2" y="2" width="2" height="2" fill="#B8372E"/>
+      </pattern>
+    </defs>
+    <g class="shepherd" id="shepherd" transform="translate(915,592)">
+     <g class="shepherd-body">
+      <ellipse cx="2" cy="3" rx="28" ry="5" fill="rgba(0,0,0,0.16)"/>
+      <!-- crook -->
+      <path d="M27,2 L27,-112 Q27,-126 18,-126 Q10,-126 10,-118" stroke="#7B5434" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+      <!-- klash shoes -->
+      <ellipse cx="-9" cy="-1" rx="8.5" ry="4" fill="#F4EEE2" stroke="#CDBFA8" stroke-width="0.8"/>
+      <ellipse cx="9" cy="-1" rx="8.5" ry="4" fill="#F4EEE2" stroke="#CDBFA8" stroke-width="0.8"/>
+      <!-- wide trousers -->
+      <path d="M-16,-50 L16,-50 L19,-6 Q12,-1 3,-4 L0,-28 L-3,-4 Q-12,-1 -19,-6 Z" fill="#7A6650"/>
+      <path d="M0,-28 L0,-48" stroke="#5F4F3D" stroke-width="1.2"/>
+      <!-- jacket -->
+      <path d="M-17,-58 L-19,-93 Q0,-101 19,-93 L17,-58 Z" fill="#3F5F7F"/>
+      <path d="M-5,-97 L0,-84 L5,-97 Z" fill="#EDE6D8"/>
+      <!-- sash (pishtên) -->
+      <rect x="-18" y="-61" width="36" height="12" rx="3" fill="#B8372E"/>
+      <rect x="-18" y="-56.5" width="36" height="2" fill="#E8B04B"/>
+      <!-- arms: one down, one holding the crook -->
+      <path d="M-17,-90 L-22,-64" stroke="#3F5F7F" stroke-width="7.5" stroke-linecap="round"/>
+      <circle cx="-22.5" cy="-61.5" r="4" fill="#E3B58E"/>
+      <path d="M16,-90 L25,-72" stroke="#3F5F7F" stroke-width="7.5" stroke-linecap="round"/>
+      <circle cx="26.5" cy="-69" r="4.2" fill="#E3B58E"/>
+      <!-- head -->
+      <rect x="-3.5" y="-104" width="7" height="8" fill="#D9A77D"/>
+      <circle cx="0" cy="-113" r="12.5" fill="#E3B58E"/>
+      <circle cx="-4.3" cy="-112" r="1.5" fill="#3E2A3D"/>
+      <circle cx="4.3" cy="-112" r="1.5" fill="#3E2A3D"/>
+      <circle cx="-7.5" cy="-107.5" r="2.2" fill="#F3AFC0" opacity="0.7"/>
+      <circle cx="7.5" cy="-107.5" r="2.2" fill="#F3AFC0" opacity="0.7"/>
+      <path class="mouth" d="M-3.5,-106.5 Q0,-104 3.5,-106.5" stroke="#8A4B3C" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <!-- jamana -->
+      <path d="M-13.5,-115 Q-14,-128 0,-130 Q14,-128 13.5,-115 Q0,-119 -13.5,-115 Z" fill="url(#jamanaPat)"/>
+      <path d="M-13.5,-115 Q0,-119 13.5,-115" stroke="#8E2A23" stroke-width="1.4" fill="none"/>
+      <path d="M11,-117 Q18,-112 15,-101" stroke="url(#jamanaPat)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- shimshal flute: only shown while he plays -->
+      <g class="shimshal">
+        <path d="M2,-106 L-30,-88" stroke="#C9A26B" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="-12" cy="-96" r="0.8" fill="#6B4A2C"/>
+        <circle cx="-18" cy="-92.6" r="0.8" fill="#6B4A2C"/>
+        <circle cx="-24" cy="-89.3" r="0.8" fill="#6B4A2C"/>
+        <circle cx="-17" cy="-91" r="3.6" fill="#E3B58E"/>
+      </g>
      </g>
     </g>
 
@@ -858,7 +975,7 @@ body.dark-mode .scene-bg .sun{
   <button type="button" class="icon-btn share-btn" id="share-btn">🔗</button>
 </div>
 
-<h1 class="title" id="page-title">🌸 گوڵی هەژمارەکانم</h1>
+<h1 class="title" id="page-title">گوڵی هەژمارەکانم</h1>
 <p class="bio" id="bio"></p>
 <p class="newroz-banner" id="newroz-banner"></p>
 <p class="subtitle" id="progress-text"></p>
@@ -950,7 +1067,7 @@ const accounts = [
   { key: 'instagram', handle: '@l4wand_kamaran',  url: 'https://www.instagram.com/l4wand_kamaran/' },
   { key: 'pinterest', handle: '@l4wand_',          url: 'https://www.pinterest.com/l4wand_/' },
   { key: 'chess',     handle: 'lawandkamara',      url: 'https://www.chess.com/member/lawandkamara' },
-  { key: 'github',    handle: 'Lawand-eng',        url: 'https://github.com/Lawand-eng', newUntil: '2027-01-20' },
+  { key: 'github',    handle: 'Lawand-eng',        url: 'https://github.com/Lawand-eng' },
   { key: 'telegram',  handle: '@l4wand',           url: 'https://t.me/l4wand' },
   { key: 'tiktok',    handle: '@l4_1a',            url: 'https://www.tiktok.com/@l4_1a' },
   { key: 'facebook',  handle: 'lawand.kamaran.37', url: 'https://www.facebook.com/lawand.kamaran.37' },
@@ -961,17 +1078,20 @@ const accounts = [
   newUntil: /^\d{4}-\d{2}-\d{2}$/.test(acc.newUntil || '') ? acc.newUntil : null
 });
 
+// Kurdish (Eastern Arabic) digits: 1154 → ١١٥٤
+const kuNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
 /* ---------- دەقەکانی پەڕەکە بە هەردوو زمان ---------- */
 const STRINGS = {
   ckb: {
     dir: 'rtl',
     docTitle: 'گوڵی هەژمارەکانم',
-    heading: '🌸 گوڵی هەژمارەکانم',
+    heading: 'گوڵی هەژمارەکانم',
     progressNone: 'هێشتا هیچ هەژمارێک دانەنراوە',
-    progressAll: n => `🌼 هەموو ${n} هەژمارەکەم لێرەن — یەکێکیان هەڵبژێرە`,
-    progressSome: (f, n) => `${f} لە ${n} هەژمار ئامادەیە`,
-    hintHover: 'ماوس بخەرە سەر پەڵێک بۆ بینینی ناوەکەی، کرتەی لێبکە بۆ کردنەوە',
-    hintTouch: 'یەکجار دەستی لێبدە بۆ بینین، جارێکی تر بۆ کردنەوە',
+    progressAll: n => `${kuNum(n)} هەژمار، لە یەک گوڵدا`,
+    progressSome: (f, n) => `${kuNum(f)} لە ${kuNum(n)} هەژمار ئامادەن`,
+    hintHover: 'ماوس بخەرە سەر پەڵێک بۆ ناسینی · کرتە بکە بۆ کردنەوە',
+    hintTouch: 'جارێک دەستی لێبدە بۆ ناسین · دووجار بۆ کردنەوە',
     tapAgain: 'جارێکی تر دەستی لێبدە بۆ کردنەوە',
     opening: 'دەکرێتەوە…',
     openAria: (p, h) => `کردنەوەی ${p}، ${h}`,
@@ -1006,12 +1126,12 @@ const STRINGS = {
   en: {
     dir: 'ltr',
     docTitle: 'My Account Flower',
-    heading: '🌸 My Account Flower',
+    heading: 'My Account Flower',
     progressNone: 'No accounts added yet',
-    progressAll: n => `🌼 All ${n} of my accounts are here — pick one`,
+    progressAll: n => `${n} accounts, one flower`,
     progressSome: (f, n) => `${f} of ${n} accounts ready`,
-    hintHover: 'Hover over a petal to see its name, click to open it',
-    hintTouch: 'Tap once to see, tap again to open',
+    hintHover: 'Hover a petal to see it · click to open',
+    hintTouch: 'Tap once to see · tap again to open',
     tapAgain: 'Tap again to open',
     opening: 'Opening…',
     openAria: (p, h) => `Open ${p}, ${h}`,
@@ -1458,22 +1578,292 @@ if(!prefersReducedMotion){
   })();
 }
 
-/* ---------- مەڕەکە: کرتەی لێبکە ---------- */
-const sheepEl = document.getElementById('sheep');
-sheepEl.addEventListener('click', (e) => {
-  e.stopPropagation();
-  if(!prefersReducedMotion) replayClass(sheepEl, 'jump');
-  Sound.baa();
-  buzz([20, 50, 20]);
+/* ---------- مێگەلەکە: مەڕەکان و بەرخێک ---------- */
+// s = size. Where they stand is decided by the herd below, so they can walk about.
+// phone: false = left out on narrow screens, so the flock isn't crowded there.
+const FLOCK = [
+  { s: 1.0 },
+  { s: 0.92 },
+  { s: 0.62, lamb: true },
+  { s: 0.95, phone: false },
+  { s: 0.85, phone: false }
+];
 
-  const r = sheepEl.getBoundingClientRect();
+// One fluffy sheep, facing left, feet at (0,0).
+function sheepMarkup(o, i){
+  const wool = [[-26,-42,20],[-8,-54,22],[14,-53,22],[33,-43,20],[22,-29,20],[-2,-27,21],[-22,-29,18],[41,-31,14]];
+  const shade = wool.map(([x,y,r]) => `<circle cx="${x+2}" cy="${y+4}" r="${r}" fill="#E6DAC6"/>`).join('');
+  const fluff = wool.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FBF6EC"/>`).join('');
+  const legs = [-28, -12, 18, 33].map((x, k) =>
+    `<rect class="leg ${k % 2 ? 'b' : 'a'}" x="${x-3.5}" y="-18" width="7" height="20" rx="3.5" fill="#3E2A3D"/>`).join('');
+  const dur = (7 + i * 1.3).toFixed(1) + 's';
+  const delay = (-i * 2.7).toFixed(1) + 's';
+  return `<g class="sheep${o.lamb ? ' lamb' : ''}" data-pitch="${o.lamb ? 1.45 : (0.92 + i * 0.05).toFixed(2)}">
+    <ellipse cx="6" cy="2" rx="50" ry="6" fill="rgba(0,0,0,0.14)"/>
+    <g class="sheep-body">
+      ${legs}
+      ${shade}${fluff}
+      <circle cx="50" cy="-42" r="8" fill="#FBF6EC"/>
+      <g class="sheep-head" style="--gd:${dur}; --gdel:${delay};">
+        <ellipse cx="-34" cy="-47" rx="9" ry="3.8" fill="#3E2A3D" transform="rotate(28 -34 -47)"/>
+        <ellipse cx="-34" cy="-47" rx="5.5" ry="1.8" fill="#E8A0B0" transform="rotate(28 -34 -47)"/>
+        <ellipse cx="-50" cy="-38" rx="12.5" ry="16" fill="#3E2A3D" transform="rotate(-18 -50 -38)"/>
+        <circle cx="-47" cy="-53" r="8" fill="#FBF6EC"/>
+        <circle cx="-55" cy="-51" r="6" fill="#FBF6EC"/>
+        <circle cx="-40" cy="-54" r="6" fill="#FBF6EC"/>
+        <circle cx="-55" cy="-40" r="3.4" fill="#fff"/>
+        <circle cx="-56" cy="-40" r="1.8" fill="#1E1420"/>
+        <circle cx="-55.4" cy="-41" r="0.6" fill="#fff"/>
+        <circle cx="-59" cy="-31" r="2.4" fill="#F3AFC0" opacity="0.85"/>
+      </g>
+    </g>
+  </g>`;
+}
+document.getElementById('flock').innerHTML = FLOCK.map(sheepMarkup).join('');
+
+/* ---------- The herd: by day they wander and graze, at night they go home ----------
+   Each animal walks to a spot, grazes there a while, then picks a new spot near the
+   others. The shepherd stays close to his flock. When night falls (dark mode) they all
+   walk off to the right, home; in the morning they walk back in.
+   They only use the part of the meadow the screen actually shows, so on a phone
+   they stay in view instead of standing off-screen. */
+const Herd = (() => {
+  const flockEl = document.getElementById('flock');
+  const actors = [...flockEl.querySelectorAll('.sheep')].map((el, i) => ({
+    el, kind: FLOCK[i].lamb ? 'lamb' : 'sheep', size: FLOCK[i].s, phone: FLOCK[i].phone !== false,
+    x: 0, y: 0, tx: 0, ty: 0, flip: Math.random() < 0.5, state: 'idle', wait: Math.random() * 4, home: false
+  }));
+  const shepherd = { el: document.getElementById('shepherd'), kind: 'shepherd', size: 1, phone: true,
+    x: 0, y: 0, tx: 0, ty: 0, flip: false, state: 'idle', wait: 3, home: false };
+  const all = [...actors, shepherd];
+  const SPEED = { sheep: 22, lamb: 30, shepherd: 18 }; // scene units per second
+  let night = false, started = false, last = 0;
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+  // The slice of the 1200-wide scene that this screen shows.
+  function view(){
+    const W = window.innerWidth, H = window.innerHeight;
+    const sc = Math.max(W / 1200, H / 700);
+    const half = W / sc / 2;
+    const narrow = half * 2 < 520;
+    const pad = narrow ? 28 : 70;
+    // on a phone the hint sits over the middle of the meadow, so the herd grazes below it
+    return { min: Math.max(30, 600 - half + pad), max: Math.min(1170, 600 + half - pad),
+             exit: 600 + half + 140, narrow,
+             top: narrow ? 642 : 552, bottom: narrow ? 690 : 648 };
+  }
+
+  // Further down the meadow = nearer = a little bigger.
+  function scaleAt(a, v){
+    const depth = 0.8 + (a.y - v.top) / (v.bottom - v.top) * 0.35;
+    return a.size * depth * (v.narrow ? 0.6 : 1);
+  }
+
+  function draw(a, v){
+    const s = scaleAt(a, v);
+    const sx = a.kind === 'shepherd' ? s : (a.flip ? -s : s);
+    a.el.setAttribute('transform', `translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) scale(${sx.toFixed(3)},${s.toFixed(3)})`);
+  }
+
+  // Nearer animals are drawn on top of the ones behind them.
+  function restack(){
+    actors.slice().sort((p, q) => p.y - q.y).forEach(a => flockEl.appendChild(a.el));
+  }
+
+  function flockCenter(){
+    const out = actors.filter(a => a.el.style.display !== 'none');
+    return out.reduce((n, a) => n + a.x, 0) / (out.length || 1);
+  }
+
+  function walkTo(a, tx, ty){
+    a.tx = tx; a.ty = ty;
+    a.state = 'walk';
+    if(Math.abs(tx - a.x) > 2) a.flip = tx > a.x; // face where it's going
+    a.el.classList.add('walking');
+  }
+
+  function pickSpot(a, v){
+    if(a === shepherd){
+      const c = flockCenter();
+      const side = c < 600 ? 1 : -1;
+      walkTo(a, clamp(c + side * rand(70, 130), v.min, v.max), rand(v.top + 25, v.bottom - 10));
+    } else {
+      const c = flockCenter();
+      const tx = clamp((a.x + c) / 2 + rand(-150, 150), v.min, v.max);
+      walkTo(a, tx, clamp(a.y + rand(-35, 35), v.top, v.bottom));
+    }
+  }
+
+  function place(){
+    const v = view();
+    all.forEach(a => {
+      a.el.style.display = (!v.narrow || a.phone) && !night ? '' : 'none';
+      a.x = a.tx = rand(v.min, v.max);
+      a.y = a.ty = a === shepherd ? rand(v.top + 25, v.bottom - 10) : rand(v.top, v.bottom);
+      a.state = 'idle';
+      a.home = night;
+      draw(a, v);
+    });
+    restack();
+  }
+
+  function tick(now){
+    const dt = Math.min(0.5, (now - last) / 1000 || 0); // keeps the right pace even on a slow phone
+    last = now;
+    const v = view();
+    let moved = false;
+    all.forEach(a => {
+      if(a.el.style.display === 'none' && a.state !== 'walk') return;
+      if(a.state === 'walk'){
+        const dx = a.tx - a.x, dy = a.ty - a.y;
+        const dist = Math.hypot(dx, dy);
+        const step = SPEED[a.kind] * (night ? 1.4 : 1) * dt; // a calm walk home, not a run
+        if(dist <= step){
+          a.x = a.tx; a.y = a.ty;
+          a.state = 'idle';
+          a.el.classList.remove('walking');
+          a.wait = a.kind === 'lamb' ? rand(2, 5) : rand(4, 10);
+          if(night){ a.el.style.display = 'none'; a.home = true; }
+        } else {
+          a.x += dx / dist * step;
+          a.y += dy / dist * step;
+        }
+        draw(a, v);
+        moved = true;
+      } else if(a.pending){
+        // waiting for its turn to set off (they leave and arrive one by one)
+        a.wait -= dt;
+        if(a.wait <= 0){
+          const p = a.pending;
+          a.pending = null;
+          walkTo(a, p.x, p.y);
+        }
+      } else if(!night && !shepherd.el.classList.contains('playing')){
+        // outside what the screen shows (e.g. after rotating a phone)? walk back into view
+        if(a.x < v.min - 5 || a.x > v.max + 5) a.wait = 0;
+        a.wait -= dt;
+        if(a.wait <= 0) pickSpot(a, v);
+      }
+    });
+    if(moved && Math.random() < 0.05) restack();
+    requestAnimationFrame(tick);
+  }
+
+  return {
+    // Called whenever day/night changes (and once at the start).
+    setNight(isNight){
+      const v = view();
+      // The herd always walks, even where the system asks for less motion:
+      // it is slow, small and at the edge of the scene.
+      if(!started){
+        night = isNight;
+        place();
+        started = true;
+        requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+        return;
+      }
+      if(isNight === night) return;
+      night = isNight;
+
+      const sheep = actors.filter(a => !v.narrow || a.phone).sort(() => Math.random() - 0.5);
+      if(night){
+        // Evening: the sheep set off home one after another, ambling to the right;
+        // the shepherd follows behind them, last.
+        [...sheep, shepherd].forEach((a, k) => {
+          a.home = false;
+          if(a.state === 'walk'){ a.state = 'idle'; a.el.classList.remove('walking'); }
+          a.pending = { x: v.exit + rand(0, 90) + k * 14, y: a.y };
+          a.wait = k * rand(1.1, 1.8) + rand(0, 0.6);
+        });
+      } else {
+        // Morning: the shepherd comes first and the sheep trickle in after him.
+        [shepherd, ...sheep].forEach((a, k) => {
+          const atHome = a.el.style.display === 'none';
+          a.home = false;
+          a.el.style.display = '';
+          if(atHome){
+            a.x = v.exit + rand(0, 60);
+            a.state = 'idle';
+            draw(a, v);
+          }
+          a.pending = { x: rand(v.min, v.max),
+                        y: a === shepherd ? rand(v.top + 25, v.bottom - 10) : rand(v.top, v.bottom) };
+          a.wait = atHome ? k * rand(1.2, 2) : 0;
+        });
+      }
+    },
+    // the shepherd stands still while he plays
+    holdShepherd(ms){
+      if(shepherd.state === 'walk'){ shepherd.state = 'idle'; shepherd.el.classList.remove('walking'); }
+      shepherd.wait = ms / 1000 + 2;
+    },
+    place
+  };
+})();
+
+// Re-spread them if the screen size changes a lot (phone turned, window resized).
+let herdResizeTimer = null;
+let herdLastWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  clearTimeout(herdResizeTimer);
+  herdResizeTimer = setTimeout(() => {
+    if(Math.abs(window.innerWidth - herdLastWidth) > 80){
+      herdLastWidth = window.innerWidth;
+      Herd.place();
+    }
+  }, 300);
+});
+
+function popBubble(text, x, y){
   const bubble = document.createElement('div');
   bubble.className = 'sheep-bubble';
-  bubble.textContent = T().baa;
-  bubble.style.left = (r.left + r.width * 0.25).toFixed(0) + 'px';
-  bubble.style.top = (r.top - 8).toFixed(0) + 'px';
+  bubble.textContent = text;
+  bubble.style.left = x.toFixed(0) + 'px';
+  bubble.style.top = y.toFixed(0) + 'px';
   document.body.appendChild(bubble);
   setTimeout(() => bubble.remove(), 1400);
+}
+
+document.getElementById('flock').addEventListener('click', (e) => {
+  const sheep = e.target.closest('.sheep');
+  if(!sheep) return;
+  e.stopPropagation();
+  if(!prefersReducedMotion) replayClass(sheep, 'jump');
+  Sound.baa(Number(sheep.dataset.pitch) || 1);
+  buzz([20, 50, 20]);
+  const r = sheep.getBoundingClientRect();
+  popBubble(T().baa, r.left + r.width / 2, r.top - 6);
+});
+
+/* ---------- شوانەکە: کرتەی لێبکە، شمشاڵ دەژەنێت ---------- */
+const shepherdEl = document.getElementById('shepherd');
+shepherdEl.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if(shepherdEl.classList.contains('playing')) return;
+  const ms = Sound.flute();
+  if(!ms) return;
+  shepherdEl.classList.add('playing');
+  Herd.holdShepherd(ms);
+  buzz(15);
+
+  // little music notes drift up while he plays
+  const r = shepherdEl.getBoundingClientRect();
+  const notes = ['♪', '♫', '♪', '♬', '♪', '♫'];
+  notes.forEach((n, k) => setTimeout(() => {
+    const el = document.createElement('div');
+    el.className = 'music-note';
+    el.textContent = n;
+    el.style.left = (r.left + r.width * 0.15).toFixed(0) + 'px';
+    el.style.top = (r.top + r.height * 0.15).toFixed(0) + 'px';
+    el.style.setProperty('--nx', (-30 + Math.random() * 40).toFixed(0) + 'px');
+    el.style.setProperty('--nr', (-25 + Math.random() * 50).toFixed(0) + 'deg');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2300);
+  }, k * (ms / notes.length)));
+
+  setTimeout(() => shepherdEl.classList.remove('playing'), ms);
 });
 
 /* ---------- پەپوولەکە: کرتەی لێبکە، لەسەر گوڵەکە دەنیشێتەوە ---------- */
@@ -1560,15 +1950,15 @@ const STAT_SOURCES = {
     ].filter(([k]) => d[k] && d[k].last && typeof d[k].last.rating === 'number').slice(0, 2);
     if(!modes.length) return null;
     return {
-      ckb: '♟️ ' + modes.map(([k, c]) => `${c}: ${d[k].last.rating}`).join(' · '),
-      en:  '♟️ ' + modes.map(([k, , e]) => `${e}: ${d[k].last.rating}`).join(' · ')
+      ckb: '♟️ ' + modes.map(([k, c]) => `${c} ${kuNum(d[k].last.rating)}`).join(' · '),
+      en:  '♟️ ' + modes.map(([k, , e]) => `${e} ${d[k].last.rating}`).join(' · ')
     };
   },
   github: async user => {
     const d = await getJSON(`https://api.github.com/users/${encodeURIComponent(user)}`);
     if(typeof d.public_repos !== 'number') return null;
     return {
-      ckb: `📦 ${d.public_repos} پرۆژە · ${d.followers} شوێنکەوتوو`,
+      ckb: `📦 ${kuNum(d.public_repos)} پرۆژە · ${kuNum(d.followers)} شوێنکەوتوو`,
       en:  `📦 ${d.public_repos} repos · ${d.followers} followers`
     };
   }
@@ -1586,7 +1976,7 @@ async function loadLiveStats(){
     if(!acc || !STAT_SOURCES[acc.key]) continue;
     const user = usernameFromUrl(acc.url);
     if(!user) continue;
-    const cacheKey = `gull-stats-${acc.key}-${user}`;
+    const cacheKey = `gull-stats2-${acc.key}-${user}`;
     try{
       const cached = JSON.parse(storageGet('sessionStorage', cacheKey) || 'null');
       if(cached && Date.now() - cached.t < STATS_TTL){
@@ -2097,14 +2487,14 @@ const Sound = (() => {
   }
 
   // A sheep's "baa": a buzzy tone with a wobble, shaped by two voice-like filters.
-  function baa(){
+  function baa(pitch = 1){
     if(!ensureCtx()) return;
     const t = ctx.currentTime + 0.02;
-    const dur = 0.75;
+    const dur = pitch > 1.2 ? 0.55 : 0.75;   // the lamb: higher and shorter
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(430, t);
-    osc.frequency.linearRampToValueAtTime(370, t + dur);
+    osc.frequency.setValueAtTime(430 * pitch, t);
+    osc.frequency.linearRampToValueAtTime(370 * pitch, t + dur);
     const vib = ctx.createOscillator();
     vib.frequency.value = 8;
     const vibAmt = ctx.createGain();
@@ -2135,10 +2525,56 @@ const Sound = (() => {
     [osc, vib, trem].forEach(o => { o.start(t); o.stop(t + dur + 0.05); });
   }
 
+  // A short shimshal tune: a breathy flute with vibrato, notes gliding into each other.
+  // Returns how long it plays, in ms (0 if sound is not available).
+  function flute(){
+    if(!ensureCtx()) return 0;
+    const notes = [
+      [587,.38],[659,.18],[698,.55],[659,.18],[587,.2],[523,.4],[587,.8],
+      [880,.42],[784,.2],[698,.38],[659,.3],[698,.2],[659,.2],[587,1.1]
+    ];
+    const t0 = ctx.currentTime + 0.05;
+    const osc = ctx.createOscillator();  osc.type = 'sine';
+    const osc2 = ctx.createOscillator(); osc2.type = 'triangle';
+    const body = ctx.createGain(); body.gain.value = 0.22;
+    const vib = ctx.createOscillator(); vib.frequency.value = 5.5;
+    const vibAmt = ctx.createGain(); vibAmt.gain.value = 6;
+    vib.connect(vibAmt); vibAmt.connect(osc.frequency); vibAmt.connect(osc2.frequency);
+
+    const breath = ctx.createBufferSource();
+    breath.buffer = noiseBuffer(1);
+    breath.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2;
+    const breathGain = ctx.createGain(); breathGain.gain.value = 0.06;
+
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, t0);
+    osc.frequency.setValueAtTime(notes[0][0], t0);
+    osc2.frequency.setValueAtTime(notes[0][0], t0);
+
+    breath.connect(bp); bp.connect(breathGain); breathGain.connect(env);
+    osc.connect(env); osc2.connect(body); body.connect(env);
+    env.connect(master);
+
+    let t = t0;
+    notes.forEach(([f, d]) => {
+      osc.frequency.setTargetAtTime(f, t, 0.012);
+      osc2.frequency.setTargetAtTime(f, t, 0.012);
+      bp.frequency.setTargetAtTime(f * 2, t, 0.02);
+      env.gain.setTargetAtTime(0.22, t, 0.03);          // each note swells in …
+      env.gain.setTargetAtTime(0.14, t + d * 0.7, 0.05); // … and eases off
+      t += d;
+    });
+    env.gain.setTargetAtTime(0, t, 0.08);
+    [osc, osc2, vib, breath].forEach(n => { n.start(t0); n.stop(t + 0.6); });
+    return Math.round((t - t0 + 0.4) * 1000);
+  }
+
   return {
     start,
     stop,
     baa,
+    flute,
     pause(){ if(ctx) ctx.suspend(); },
     resume(){ if(ctx) ctx.resume(); }
   };
@@ -2183,6 +2619,7 @@ function applyDarkMode(dark){
   document.body.classList.toggle('dark-mode', dark);
   updateDarkButton();
   if(changed && soundOn) Sound.start(dark);
+  Herd.setNight(dark); // at night the flock and shepherd go home
 }
 
 // The earlier version kept the choice forever in localStorage; clear that old value.
