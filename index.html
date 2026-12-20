@@ -7,14 +7,17 @@
 
 <!-- Open Graph / share previews (Telegram, WhatsApp, Facebook...) -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://lawand-eng.github.io/l4wand-flower-page/">
 <meta property="og:title" content="گوڵی هەژمارەکانم">
 <meta property="og:description" content="هەموو هەژمارە کۆمەڵایەتییەکانم لە یەک گوڵدا کۆکراونەتەوە — کرتەیان لێبکە و بمانبینن">
-<meta property="og:image" content="https://your-domain.example/flower-preview.png">
-<meta property="og:url" content="https://your-domain.example/">
+<meta property="og:image" content="https://lawand-eng.github.io/l4wand-flower-page/flower-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="گوڵی هەژمارەکانم">
 <meta name="twitter:description" content="هەموو هەژمارە کۆمەڵایەتییەکانم لە یەک گوڵدا کۆکراونەتەوە">
-<meta name="twitter:image" content="https://your-domain.example/flower-preview.png">
+<meta name="twitter:image" content="https://lawand-eng.github.io/l4wand-flower-page/flower-preview.png">
+<link rel="canonical" href="https://lawand-eng.github.io/l4wand-flower-page/">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIxMyIgcj0iMTEiIGZpbGw9IiNFODgyOUYiLz4KICA8Y2lyY2xlIGN4PSI1MSIgY3k9IjI2IiByPSIxMSIgZmlsbD0iI0YzQUZDMCIvPgogIDxjaXJjbGUgY3g9IjQ0IiBjeT0iNDgiIHI9IjExIiBmaWxsPSIjRTg4MjlGIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSI0OCIgcj0iMTEiIGZpbGw9IiNGM0FGQzAiLz4KICA8Y2lyY2xlIGN4PSIxMyIgY3k9IjI2IiByPSIxMSIgZmlsbD0iI0U4ODI5RiIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzEiIHI9IjEyIiBmaWxsPSIjRkZCNTJFIi8+Cjwvc3ZnPgo=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,12 +33,9 @@
     --gold-dark:#F0C24B;
     --plum:#FCEFD9;
     --plum-soft:#D9CBE6;
-    --sky-deep:#050B18;
-    --sky-mid:#0A1B35;
-    --swirl:#18385C;
-    --swirl-light:#315D83;
     --star-gold:#FFD45A;
     --star-warm:#FFB52E;
+    --wind:0;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -53,27 +53,14 @@
     justify-content:center;
     overflow-x:hidden;
     position:relative;
+    padding:72px 0 24px; /* keeps the title clear of the top buttons */
     color:#4A2E1E;
     transition: background 320ms ease, color 320ms ease;
   }
 
-  /* ---------- Van Gogh Starry-Night style background ---------- */
-  .starry-bg{ position:fixed; inset:0; z-index:0; overflow:hidden; }
-  .starry-bg svg{ width:100%; height:100%; display:block; }
-
-  .swirl-group{ animation: swirl-rotate 90s linear infinite; transform-origin: 50% 45%; }
-  .swirl-group.slow{ animation-duration: 140s; animation-direction: reverse; }
-  @keyframes swirl-rotate{ from{ transform: rotate(0deg);} to{ transform: rotate(360deg);} }
-
-  .star{ animation: twinkle 4.5s ease-in-out infinite; transform-origin: center; }
+  /* shared keyframes: night stars twinkle, moon glow in dark mode */
   @keyframes twinkle{ 0%,100%{ opacity:0.55; transform:scale(0.9);} 50%{ opacity:1; transform:scale(1.15);} }
-
-  .moon-glow{ animation: moon-pulse 6s ease-in-out infinite; }
   @keyframes moon-pulse{ 0%,100%{ opacity:0.8;} 50%{ opacity:1;} }
-
-  @media (prefers-reduced-motion: reduce){
-    .swirl-group, .star, .moon-glow{ animation:none !important; }
-  }
 
   .pollen{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
   .speck{
@@ -87,14 +74,16 @@
     100%{ transform: translate(var(--dx,20px), -110vh) scale(1); opacity:0; }
   }
 
+  /* Butterfly flies above the scene and flower, but below the buttons,
+     the petal label and any open window. */
   .butterfly{
     position:fixed;
     top:0;
     left:0;
     width:52px;
     height:44px;
-    z-index:999;
-    pointer-events:none;
+    z-index:3;
+    cursor:pointer;
     animation:butterfly-flight 10s linear infinite;
     will-change:transform;
   }
@@ -126,27 +115,43 @@
     .butterfly{width:44px;height:38px;}
   }
 
-  h1.title{ font-family:'Lalezar','Vazirmatn',sans-serif; font-size:1.3rem; color:#4A2E1E; margin: 0 0 4px; font-weight:400; letter-spacing:0.3px; position:relative; z-index:2; text-shadow: 0 1px 4px rgba(255,255,255,0.35); }
-  .subtitle{ font-size:0.85rem; color:#6B4433; margin:0 0 8px; position:relative; z-index:2; text-shadow: 0 1px 4px rgba(255,255,255,0.3); }
+  h1.title{
+    font-family:'Lalezar','Vazirmatn',sans-serif;
+    font-size:clamp(1.8rem, 7vw, 2.6rem);
+    line-height:1.15;
+    color:#4A2E1E;
+    margin: 0 0 2px;
+    font-weight:400;
+    letter-spacing:0.3px;
+    position:relative; z-index:4;
+    text-shadow: 0 2px 8px rgba(255,255,255,0.4);
+  }
+  .bio{
+    font-size:clamp(0.95rem, 3.6vw, 1.1rem);
+    font-weight:600;
+    color:#5A3828;
+    margin:0 0 6px;
+    position:relative; z-index:4;
+    text-shadow: 0 1px 4px rgba(255,255,255,0.35);
+  }
+  .bio:empty{ display:none; }
+  .subtitle{ font-size:0.85rem; color:#6B4433; margin:0 0 8px; position:relative; z-index:4; text-shadow: 0 1px 4px rgba(255,255,255,0.3); }
 
-  /* ---------- Flower stage: now a query container so every child
+  /* ---------- Flower stage: a query container so every child
      below can size itself as a % of the flower's own width (cqw)
-     instead of a fixed pixel value. This is what keeps every petal,
-     leaf, stem, icon and sparkle in the same proportion to each other
-     no matter how small or large the flower ends up being. ---------- */
+     instead of a fixed pixel value. ---------- */
   .flower-stage{
     width:min(440px, 94vw);
     height:min(440px, 94vw);
     position:relative;
     z-index:2;
     will-change:transform;
-    transition:transform 120ms ease-out;
+    transform-origin: 50% 100%;
     container-type: inline-size;
     container-name: flower;
   }
   .flower-swing{ width:100%; height:100%; position:relative; animation: sway 5s ease-in-out 1.6s infinite; transform-origin: bottom center; }
   @keyframes sway{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(2deg);} }
-  @media (prefers-reduced-motion: reduce){ .flower-swing{ animation:none; } }
 
   .petal.is-empty{ cursor:default; opacity:0.55; }
   .petal.is-empty:hover{ filter:none; transform: translate(-50%,-100%) rotate(var(--r,0deg)); }
@@ -204,6 +209,7 @@
     cursor:pointer;
     transition: filter 160ms ease, transform 160ms ease;
     transform: translate(-50%,-100%) rotate(var(--r,0deg));
+    -webkit-tap-highlight-color: transparent;
   }
   .petal:hover{ filter: brightness(1.08); transform: translate(-50%,-100%) rotate(var(--r,0deg)) scale(1.06); }
   .petal.is-front{
@@ -239,6 +245,87 @@
     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
   }
   .petal-icon.empty{ background: rgba(255,255,255,0.35); color: rgba(255,255,255,0.6); font-weight:700; font-size:1.2rem; }
+  .petal-icon.has-logo{ background:#fff; }
+  .petal-icon svg{ width:60%; height:60%; display:block; overflow:visible; }
+  .petal-icon.brand-tiktok svg,
+  .burst-logo.brand-tiktok svg{ filter: drop-shadow(-1px -1px 0 #25F4EE) drop-shadow(1px 1px 0 #FE2C55); }
+
+  /* ---------- Click animation ----------
+     The petal dips, then springs up glowing in the platform's colour, its logo
+     flips round, and a ring + a puff of tiny petals burst from the logo. */
+  .petal.bloomed{ animation:none; }
+  .petal.bloomed.is-launching{ animation: petal-launch 640ms cubic-bezier(.3,1.3,.5,1) both; }
+  @keyframes petal-launch{
+    0%  { transform: translate(-50%,-100%) rotate(var(--r,0deg)) scale(var(--s0,1)); }
+    20% { transform: translate(-50%,-100%) rotate(var(--r,0deg)) scale(calc(var(--s0,1) * 0.9)); filter: brightness(1.02); }
+    60% { transform: translate(-50%,-100%) rotate(var(--r,0deg)) scale(calc(var(--s0,1) * 1.2));
+          filter: brightness(1.22) drop-shadow(0 0 18px var(--brand, #E8829F)); }
+    100%{ transform: translate(-50%,-100%) rotate(var(--r,0deg)) scale(var(--s0,1));
+          filter: brightness(1.1) drop-shadow(0 0 8px var(--brand, #E8829F)); }
+  }
+  .petal.is-launching .petal-icon{ animation: icon-flip 640ms cubic-bezier(.3,1.3,.5,1) both; }
+  @keyframes icon-flip{
+    0%  { transform: translate(-50%,-50%) rotate(calc(-1 * var(--r,0deg))) rotateY(0deg) scale(1); }
+    50% { transform: translate(-50%,-50%) rotate(calc(-1 * var(--r,0deg))) rotateY(180deg) scale(1.3);
+          box-shadow: 0 0 0 4px var(--brand, #E8829F), 0 6px 18px rgba(0,0,0,0.35); }
+    100%{ transform: translate(-50%,-50%) rotate(calc(-1 * var(--r,0deg))) rotateY(360deg) scale(1.1);
+          box-shadow: 0 0 0 2px var(--brand, #E8829F), 0 2px 6px rgba(0,0,0,0.3); }
+  }
+
+  .flower-center::after{ content:''; position:absolute; inset:0; border-radius:50%; }
+  .flower-center.pulse::after{ animation: center-glow 700ms ease-out; }
+
+  /* "New" badge on a petal's logo */
+  .new-badge{
+    position:absolute; top:-22%; right:-38%;
+    padding:1px 6px; border-radius:999px;
+    background: linear-gradient(135deg, #E8452C, #FF7A59);
+    color:#fff; font-size:0.6rem; font-weight:700; line-height:1.5; white-space:nowrap;
+    box-shadow: 0 2px 6px rgba(232,69,44,0.45);
+    animation: badge-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes badge-pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.12);} }
+  @keyframes center-glow{
+    0%  { box-shadow: 0 0 0 0 rgba(255,181,46,0.75); }
+    100%{ box-shadow: 0 0 0 28px rgba(255,181,46,0); }
+  }
+
+  .burst-layer{ position:fixed; inset:0; pointer-events:none; z-index:90; overflow:hidden; }
+  .burst-ring{
+    position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px;
+    border-radius:50%; border:3px solid var(--c);
+    animation: burst-ring 720ms cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  .burst-ring.late{ animation-delay:120ms; opacity:0; }
+  @keyframes burst-ring{
+    0%  { transform:scale(0.5); opacity:0.95; }
+    100%{ transform:scale(3.4); opacity:0; border-width:1px; }
+  }
+  .burst-bit{
+    position:absolute; width:var(--w); height:calc(var(--w) * 1.6);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:var(--c);
+    opacity:0;
+    animation: burst-bit 820ms cubic-bezier(.15,.75,.3,1) forwards;
+  }
+  @keyframes burst-bit{
+    0%  { transform: translate(-50%,-50%) rotate(0deg) scale(0.3); opacity:1; }
+    70% { opacity:1; }
+    100%{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1); opacity:0; }
+  }
+  .burst-logo{
+    position:absolute; width:46px; height:46px; margin:-23px 0 0 -23px;
+    border-radius:50%; background:#fff;
+    display:grid; place-items:center;
+    box-shadow: 0 0 0 3px var(--c), 0 8px 22px rgba(0,0,0,0.3);
+    animation: burst-logo 880ms cubic-bezier(.2,.9,.3,1) forwards;
+  }
+  .burst-logo svg{ width:60%; height:60%; display:block; }
+  @keyframes burst-logo{
+    0%  { transform: translateY(0) scale(0.6); opacity:0; }
+    25% { transform: translateY(-14px) scale(1.25); opacity:1; }
+    100%{ transform: translateY(-96px) scale(1.5); opacity:0; }
+  }
 
   .flower-center{
     position:absolute; top:50%; left:50%;
@@ -251,8 +338,37 @@
   }
   @keyframes pop{ to{ transform: translate(-50%,-50%) scale(1); } }
 
-  .hint{ margin-top:56px; font-size:0.82rem; color: #6B4433; opacity:0.9; position:relative; z-index:2; text-shadow: 0 1px 4px rgba(255,255,255,0.3); }
-  .visit-counter{ margin-top:10px; font-size:0.78rem; color:#6B4433; opacity:0.85; position:relative; z-index:2; text-shadow: 0 1px 4px rgba(255,255,255,0.3); }
+  /* ---------- Label under the flower: shows which account a petal is ---------- */
+  .petal-label{
+    margin-top:18px;
+    min-height:2.5em;
+    max-width:min(94vw, 420px);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px;
+    padding:6px 16px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.8);
+    color:#3E2A3D;
+    font-size:0.92rem;
+    position:relative; z-index:4;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    opacity:0;
+    transform: translateY(6px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events:none;
+  }
+  .petal-label.show{ opacity:1; transform:none; }
+  .petal-label .pl-stat{ flex-basis:100%; text-align:center; font-size:0.8rem; font-weight:600; color:#4F6B49; }
+  body.dark-mode .petal-label .pl-stat{ color:#B9DCA6; }
+  .petal-label .pl-handle{ color:#6E5468; }
+  .petal-label .pl-logo{
+    width:1.7em; height:1.7em; border-radius:50%; background:#fff;
+    display:inline-grid; place-items:center; flex:none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .petal-label .pl-logo svg{ width:68%; height:68%; display:block; }
+  .petal-label .pl-extra{ color:#C4567A; font-weight:600; font-size:0.82rem; }
+
+  .hint{ margin-top:10px; font-size:0.82rem; color: #6B4433; opacity:0.9; position:relative; z-index:4; text-shadow: 0 1px 4px rgba(255,255,255,0.3); text-align:center; padding:0 16px; }
 
   .overlay{ position:fixed; inset:0; background: rgba(11,37,69,0.55); backdrop-filter: blur(3px); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; }
   .overlay.show{ display:flex; }
@@ -262,17 +378,15 @@
     border-radius:22px;
     padding:24px;
     width:min(100%, 340px);
-    max-height:min(90vh, 520px);
+    max-height:min(92vh, 600px);
     overflow:auto;
     animation:modal-in 200ms ease both;
     box-shadow:0 20px 50px -20px rgba(0,0,0,0.6);
   }
   @keyframes modal-in{ from{ opacity:0; transform:scale(0.92) translateY(8px);} to{ opacity:1; transform:scale(1) translateY(0);} }
-  .modal h3{ margin:0 0 14px; font-size:1.05rem; color:#3E2A3D; }
-  .modal label{ display:block; font-size:0.8rem; color:#6E5468; margin:10px 0 5px; }
-  .modal select, .modal input{ width:100%; font-family:inherit; font-size:0.92rem; padding:10px 13px; border-radius:12px; border:1.5px solid rgba(126,90,120,0.18); outline:none; }
-  .modal select:focus, .modal input:focus{ border-color: var(--petal-2); box-shadow: 0 0 0 4px rgba(232,130,159,0.15); }
-  .modal-actions{ display:flex; gap:8px; margin-top:18px; }
+  .modal h3{ margin:0 0 14px; font-size:1.05rem; color:#3E2A3D; text-align:center; }
+  .modal-actions{ display:flex; gap:8px; margin-top:16px; }
+  .modal-actions + .modal-actions{ margin-top:8px; }
   .btn{ flex:1; border:none; cursor:pointer; font-family:inherit; font-size:0.9rem; font-weight:700; padding:11px; border-radius:12px; transition: transform 120ms ease; }
   .btn:hover{ transform:translateY(-1px); }
   .btn:focus-visible{
@@ -281,9 +395,22 @@
   }
   .btn-primary{ color:#fff; background: linear-gradient(135deg, var(--petal-2), var(--star-warm)); }
   .btn-secondary{ background:#F3E9DA; color:#3E2A3D; }
-  .btn-danger{ background:#FBE3E3; color:#B3453F; }
-  .modal-account-name{ font-weight:700; font-size:1.05rem; color:#3E2A3D; }
-  .modal-account-handle{ color:#6E5468; font-size:0.88rem; margin-top:2px; }
+
+  /* ---------- Share window: QR code + link ---------- */
+  .qr-box{
+    width:200px; height:200px; margin:0 auto 8px;
+    display:grid; place-items:center;
+    background:#fff; border-radius:14px; padding:8px;
+    border:1.5px solid rgba(126,90,120,0.18);
+    color:#6E5468; font-size:0.8rem; text-align:center;
+  }
+  .qr-box svg{ width:100%; height:100%; display:block; }
+  .qr-caption{ text-align:center; font-size:0.8rem; color:#6E5468; margin:0 0 10px; }
+  .share-url{
+    font-size:0.78rem; background:#F7F1E8; padding:8px 10px; border-radius:10px;
+    word-break:break-all; color:#3E2A3D; text-align:left; direction:ltr;
+  }
+  .share-note{ font-size:0.76rem; color:#B3453F; margin:8px 0 0; line-height:1.6; }
 </style>
 
 <style>
@@ -301,11 +428,16 @@
 }
 .scene-bg svg{ position:absolute; inset:0; width:100%; height:100%; display:block; transition: filter 320ms ease; }
 
-.ground-patch{ display:none; }
+/* grass blades lean with the wind (--wind is set from JS, -1 … 1) */
+.grass-blade{
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: skewX(calc(var(--wind, 0) * var(--k, 1) * -18deg));
+}
 </style>
 
 <style>
-/* ---------- ١. مۆدی تاریک (Dark mode) ---------- */
+/* ---------- مۆدی تاریک (Dark mode) ---------- */
 body.dark-mode{
   background: linear-gradient(180deg, #050B18 0%, #0A1B35 55%, #18385C 100%);
   color:#F0E6D2;
@@ -313,7 +445,7 @@ body.dark-mode{
 body.dark-mode .scene-bg{
   background: linear-gradient(180deg, #050B18 0%, #0A1B35 45%, #18385C 75%, #0A1B35 100%);
 }
-body.dark-mode .scene-bg svg{
+body.dark-mode .scene-bg svg.scene-main{
   filter: brightness(0.5) saturate(1.1) hue-rotate(-6deg);
 }
 body.dark-mode .scene-bg .sun{
@@ -327,9 +459,9 @@ body.dark-mode .scene-bg .sun{
   animation: moon-pulse 6s ease-in-out infinite;
 }
 body.dark-mode h1.title,
+body.dark-mode .bio,
 body.dark-mode .subtitle,
-body.dark-mode .hint,
-body.dark-mode .visit-counter{
+body.dark-mode .hint{
   color:#F0E6D2;
   text-shadow: 0 1px 6px rgba(0,0,0,0.6);
 }
@@ -338,12 +470,18 @@ body.dark-mode .icon-btn{
   color:#F0E6D2;
   border-color: rgba(240,230,210,0.25);
 }
+body.dark-mode .petal-label{
+  background: rgba(10,27,53,0.78);
+  color:#F0E6D2;
+}
+body.dark-mode .petal-label .pl-handle{ color:#D9CBE6; }
+body.dark-mode .petal-label .pl-extra{ color:#F3AFC0; }
 body.dark-mode .toast{
   background:#F0E6D2;
   color:#18385C;
 }
 
-/* ---------- دوگمە سەرەوەکان: مۆدی تاریک + هاوبەشیکردن ---------- */
+/* ---------- دوگمە سەرەوەکان ---------- */
 .top-controls{
   position:fixed;
   top:16px;
@@ -359,6 +497,7 @@ body.dark-mode .toast{
   background: rgba(255,255,255,0.75);
   color:#4A2E1E;
   font-size:1.15rem;
+  font-family:inherit;
   display:flex; align-items:center; justify-content:center;
   cursor:pointer;
   backdrop-filter: blur(4px);
@@ -368,6 +507,7 @@ body.dark-mode .toast{
 .icon-btn:hover{ transform: translateY(-1px) scale(1.05); }
 .icon-btn:focus-visible{ outline:3px solid var(--gold-dark); outline-offset:2px; }
 .icon-btn.share-btn{ font-size:1rem; }
+.icon-btn.lang-btn{ font-size:0.82rem; font-weight:700; }
 
 .toast{
   position:fixed;
@@ -388,11 +528,12 @@ body.dark-mode .toast{
 .toast.show{ opacity:1; transform: translateX(-50%) translateY(0); }
 
 @media (max-width:480px){
-  .top-controls{ top:10px; inset-inline-start:10px; }
+  .top-controls{ top:10px; inset-inline-start:10px; gap:6px; }
   .icon-btn{ width:38px; height:38px; font-size:1rem; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  body{ padding-top:60px; }
 }
 
-/* ---------- ١. ئەستێرەکانی شەو ---------- */
+/* ---------- ئەستێرەکانی شەو ---------- */
 .stars-layer{ position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0; transition: opacity 600ms ease; }
 body.dark-mode .stars-layer{ opacity:1; }
 .night-star{
@@ -402,7 +543,7 @@ body.dark-mode .stars-layer{ opacity:1; }
   animation: twinkle 4s ease-in-out infinite;
 }
 
-/* ---------- ٣. کرمی ڕووناکی (fireflies) ---------- */
+/* ---------- کرمی ڕووناکی (fireflies) ---------- */
 .fireflies-layer{ position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0; transition: opacity 600ms ease; }
 body.dark-mode .fireflies-layer{ opacity:1; }
 .firefly{
@@ -421,11 +562,8 @@ body.dark-mode .fireflies-layer{ opacity:1; }
   75%{ transform: translate(var(--fx3,15px), var(--fy3,-10px)); }
   100%{ transform: translate(0,0); }
 }
-@media (prefers-reduced-motion: reduce){
-  .night-star, .firefly{ animation:none !important; }
-}
 
-/* ---------- ٢. کۆنفێتی کاتی تەواوکردنی هەموو پەڵەکان ---------- */
+/* ---------- کۆنفێتی (تەنها یەکەمجار) ---------- */
 .confetti-layer{ position:absolute; inset:0; z-index:60; pointer-events:none; overflow:visible; }
 .confetti-piece{
   position:absolute;
@@ -442,43 +580,227 @@ body.dark-mode .fireflies-layer{ opacity:1; }
     transform: translate(calc(-50% + var(--cx,0px)), calc(-50% + var(--cy,0px))) rotate(var(--cr,360deg)) scale(1);
   }
 }
+
+/* ==================== Seasons (set from the date: body.season-*) ==================== */
+.snowcaps, .snow-ground, .spring-flowers, .newroz-fire{ display:none; }
+body.season-winter .snowcaps,
+body.season-winter .snow-ground,
+body.season-spring .spring-flowers,
+body.newroz .newroz-fire{ display:inline; }
+
+.tree-leaf.dark{ fill:#4F6B49; }
+.tree-leaf.light{ fill:#7FA274; }
+body.season-autumn .tree-leaf.dark{ fill:#B5542D; }
+body.season-autumn .tree-leaf.light{ fill:#E3A33B; }
+body.season-winter .tree-leaf.dark{ fill:#C9D6E0; }
+body.season-winter .tree-leaf.light{ fill:#F1F5F9; }
+body.season-autumn .meadow-top{ stop-color:#D1BE62; }
+body.season-autumn .meadow-mid{ stop-color:#A99A4E; }
+body.season-autumn .meadow-bottom{ stop-color:#6E6A3A; }
+
+body.season-winter .pollen,
+body.season-autumn .pollen,
+body.season-winter .fireflies-layer{ display:none; }
+
+.weather-layer{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+.flake{
+  position:absolute; top:-10px; border-radius:50%;
+  background:#fff; box-shadow:0 0 4px rgba(255,255,255,0.8);
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall{
+  0%  { transform: translate(0, -10px); }
+  50% { transform: translate(calc(var(--dx) * -0.5), 50vh); }
+  100%{ transform: translate(var(--dx), 105vh); }
+}
+.fall-leaf{
+  position:absolute; top:-24px;
+  border-radius:0 100% 0 100%;
+  animation: leaf-fall linear infinite;
+}
+@keyframes leaf-fall{
+  0%  { transform: translate(0, -24px) rotate(0deg); }
+  25% { transform: translate(calc(var(--dx) * 0.5), 25vh) rotate(calc(var(--rot) * 0.25)); }
+  50% { transform: translate(calc(var(--dx) * -0.3), 50vh) rotate(calc(var(--rot) * 0.5)); }
+  75% { transform: translate(var(--dx), 75vh) rotate(calc(var(--rot) * 0.75)); }
+  100%{ transform: translate(calc(var(--dx) * 0.2), 105vh) rotate(var(--rot)); }
+}
+
+/* ==================== Newroz: fires on the mountain tops + greeting ==================== */
+.scene-bg svg.scene-fx{ pointer-events:none; }
+.flame{ transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 0.5s ease-in-out infinite alternate; }
+.flame.f2{ animation-duration:0.4s; animation-delay:-0.2s; }
+.flame.f3{ animation-duration:0.33s; animation-delay:-0.1s; }
+@keyframes flicker{
+  0%  { transform: scale(1, 1) skewX(0deg); }
+  50% { transform: scale(0.9, 1.1) skewX(5deg); }
+  100%{ transform: scale(1.06, 0.92) skewX(-4deg); }
+}
+.fire-glow{ animation: fire-glow 1.1s ease-in-out infinite alternate; }
+@keyframes fire-glow{ from{ opacity:0.55; } to{ opacity:1; } }
+.spark{ animation: spark-rise 1.6s ease-out infinite; }
+@keyframes spark-rise{
+  0%  { transform: translate(0, 0); opacity:1; }
+  100%{ transform: translate(var(--sx), -46px); opacity:0; }
+}
+.newroz-banner{
+  display:none;
+  margin:2px 0 8px; padding:6px 18px; border-radius:999px;
+  font-weight:700; font-size:0.95rem; color:#fff;
+  background: linear-gradient(90deg, #D9342B, #F0A52C 50%, #2E9E5B);
+  box-shadow: 0 4px 14px rgba(217,52,43,0.35);
+  position:relative; z-index:4;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+}
+body.newroz .newroz-banner{ display:block; }
+
+/* ==================== Real moon phase (night only) ==================== */
+.scene-bg .moon-svg{ display:none; position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+body.dark-mode .scene-bg .moon-svg{ display:block; }
+body.dark-mode .scene-bg .sun{
+  background:none;
+  box-shadow:
+    0 0 26px rgba(220,230,240, calc(0.65 * var(--moon-light, 1))),
+    0 0 80px rgba(180,200,230, calc(0.4 * var(--moon-light, 1)));
+}
+
+/* ==================== Shooting stars ==================== */
+.shooting-star{
+  position:absolute; width:140px; height:2px; border-radius:2px;
+  background: linear-gradient(90deg, #fff, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0));
+  filter: drop-shadow(0 0 4px rgba(255,255,255,0.85));
+  transform-origin: 0 50%;
+  opacity:0;
+  animation: shoot 1100ms ease-out forwards;
+}
+@keyframes shoot{
+  0%  { opacity:0; transform: rotate(var(--a)) translateX(0); }
+  15% { opacity:1; }
+  100%{ opacity:0; transform: rotate(var(--a)) translateX(-420px); }
+}
+
+/* ==================== Sheep you can click ==================== */
+.sheep{ cursor:pointer; }
+.sheep-body{ transform-box: fill-box; transform-origin: 50% 100%; }
+.sheep.jump .sheep-body{ animation: sheep-jump 650ms cubic-bezier(.3,.7,.4,1); }
+@keyframes sheep-jump{
+  0%  { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.06, 0.88); }
+  45% { transform: translateY(-46px) scale(0.96, 1.06) rotate(-6deg); }
+  75% { transform: translateY(0) scale(1.05, 0.92); }
+  100%{ transform: translateY(0) scale(1, 1); }
+}
+.sheep-bubble{
+  position:fixed; z-index:95; pointer-events:none;
+  padding:6px 12px; border-radius:16px;
+  background:#fff; color:#3E2A3D; font-weight:700; font-size:0.95rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transform: translate(-50%, -100%);
+  animation: bubble-pop 1300ms ease-out forwards;
+}
+.sheep-bubble::after{
+  content:''; position:absolute; left:50%; bottom:-6px; margin-left:-6px;
+  border:6px solid transparent; border-bottom:0; border-top-color:#fff;
+}
+@keyframes bubble-pop{
+  0%  { opacity:0; transform: translate(-50%, -80%) scale(0.5); }
+  15% { opacity:1; transform: translate(-50%, -100%) scale(1.1); }
+  25% { transform: translate(-50%, -100%) scale(1); }
+  80% { opacity:1; }
+  100%{ opacity:0; transform: translate(-50%, -150%) scale(1); }
+}
+
+/* ==================== Butterfly resting on the flower ==================== */
+.butterfly.landed svg.wing{ animation-duration: 0.9s; }
+
+/* ==================== Share window: contacts button ==================== */
+.btn-contact{ background:#EAF3E4; color:#3E5A36; }
+
+/* ---------- For people who turn off motion in their system settings ---------- */
+@media (prefers-reduced-motion: reduce){
+  .flower-swing, .night-star, .firefly{ animation:none !important; }
+  .butterfly, .pollen, .weather-layer{ display:none; }
+  .flame, .fire-glow, .spark, .new-badge{ animation:none !important; }
+}
 </style>
 </head>
 <body>
 
-<!-- Meadow scene: mountain behind the flower, plain, a tree with a sheep -->
+<!-- Instagram's colour gradient, used by its logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+      <stop offset="0%" stop-color="#FDF497"/>
+      <stop offset="5%" stop-color="#FDF497"/>
+      <stop offset="45%" stop-color="#FD5949"/>
+      <stop offset="60%" stop-color="#D6249F"/>
+      <stop offset="90%" stop-color="#285AEB"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<!-- Meadow scene: mountain behind the flower, plain, a tree with a sheep, grass in front -->
 <div class="scene-bg" aria-hidden="true">
-  <div class="sun"></div>
-  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+  <div class="sun">
+    <!-- the moon, drawn at tonight's real phase (night only) -->
+    <svg class="moon-svg" viewBox="-1 -1 2 2" aria-hidden="true">
+      <defs>
+        <radialGradient id="moonLit" cx="38%" cy="34%" r="75%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="55%" stop-color="#DCE6F0"/>
+          <stop offset="100%" stop-color="#B9C6D6"/>
+        </radialGradient>
+        <clipPath id="moonClip"><path id="moon-clip" d=""/></clipPath>
+      </defs>
+      <circle r="1" fill="#C8D2E1" opacity="0.14"/>
+      <path id="moon-lit" fill="url(#moonLit)" d=""/>
+      <g clip-path="url(#moonClip)" fill="rgba(140,155,178,0.5)">
+        <circle cx="-0.4" cy="0.24" r="0.23"/>
+        <circle cx="0.24" cy="-0.44" r="0.17"/>
+        <circle cx="0.36" cy="0.36" r="0.14"/>
+        <circle cx="-0.2" cy="-0.2" r="0.11"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="scene-main" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#A9CF6F"/>
-        <stop offset="18%" stop-color="#7FA274"/>
-        <stop offset="100%" stop-color="#4F6B49"/>
+        <stop class="meadow-top" offset="0%" stop-color="#A9CF6F"/>
+        <stop class="meadow-mid" offset="18%" stop-color="#7FA274"/>
+        <stop class="meadow-bottom" offset="100%" stop-color="#4F6B49"/>
+      </linearGradient>
+      <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#D5E0EA"/>
       </linearGradient>
     </defs>
 
     <!-- far mountain, sits directly behind the flower -->
-    <polygon points="0,430 140,290 300,370 470,220 620,340 760,250 930,380 1080,270 1200,360 1200,700 0,700"
+    <polygon id="mtn-far" points="0,430 140,290 300,370 470,220 620,340 760,250 930,380 1080,270 1200,360 1200,700 0,700"
              fill="#B98C93" opacity="0.55"/>
+    <g id="caps-far" class="snowcaps" fill="#F5F8FC" opacity="0.85"></g>
     <!-- near mountain, a little lower and richer -->
-    <polygon points="0,480 170,350 340,410 520,300 680,410 840,330 1000,420 1200,360 1200,700 0,700"
+    <polygon id="mtn-near" points="0,480 170,350 340,410 520,300 680,410 840,330 1000,420 1200,360 1200,700 0,700"
              fill="#8C5B57" opacity="0.85"/>
+    <g id="caps-near" class="snowcaps" fill="#F5F8FC"></g>
 
-    <!-- the grassy plain -->
+    <!-- the grassy plain (covered in snow in winter) -->
     <path d="M0,520 L60,505 130,522 210,498 300,518 400,500 500,522 600,504 700,524 800,502 900,520 1000,500 1080,516 1200,502 L1200,700 L0,700 Z"
           fill="url(#meadowGrad)"/>
+    <path class="snow-ground" d="M0,520 L60,505 130,522 210,498 300,518 400,500 500,522 600,504 700,524 800,502 900,520 1000,500 1080,516 1200,502 L1200,700 L0,700 Z"
+          fill="url(#snowGrad)"/>
 
     <!-- tree -->
     <g transform="translate(150,0)">
       <rect x="-11" y="380" width="22" height="110" rx="8" fill="#6B4A2C"/>
-      <circle cx="-38" cy="380" r="46" fill="#4F6B49"/>
-      <circle cx="34" cy="384" r="46" fill="#4F6B49"/>
-      <circle cx="0" cy="345" r="58" fill="#7FA274"/>
+      <circle class="tree-leaf dark" cx="-38" cy="380" r="46"/>
+      <circle class="tree-leaf dark" cx="34" cy="384" r="46"/>
+      <circle class="tree-leaf light" cx="0" cy="345" r="58"/>
     </g>
 
-    <!-- sheep, grazing beside the tree -->
-    <g transform="translate(300,455)">
+    <!-- sheep, grazing beside the tree: click it -->
+    <g class="sheep" id="sheep" transform="translate(300,455)">
+     <g class="sheep-body">
       <ellipse cx="6" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
       <ellipse cx="44" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
       <ellipse cx="-30" cy="4" rx="4" ry="12" fill="#3E2A3D"/>
@@ -491,13 +813,29 @@ body.dark-mode .fireflies-layer{ opacity:1; }
       <ellipse cx="-46" cy="-24" rx="18" ry="15" fill="#3E2A3D"/>
       <ellipse cx="-58" cy="-34" rx="7" ry="10" fill="#3E2A3D"/>
       <ellipse cx="-52" cy="-14" rx="6" ry="9" fill="#3E2A3D"/>
+     </g>
     </g>
+
+    <!-- little spring flowers, then grass blades in front (both filled in by JS) -->
+    <g id="spring-flowers" class="spring-flowers"></g>
+    <g id="grass"></g>
+  </svg>
+
+  <!-- Newroz fires: a separate layer so the night filter doesn't dim them -->
+  <svg class="scene-fx" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="fireGlow">
+        <stop offset="0%" stop-color="rgba(255,170,60,0.85)"/>
+        <stop offset="100%" stop-color="rgba(255,120,40,0)"/>
+      </radialGradient>
+    </defs>
+    <g id="newroz-fire" class="newroz-fire"></g>
   </svg>
 </div>
 
 <div class="stars-layer" id="stars-layer" aria-hidden="true"></div>
 
-<div class="butterfly">
+<div class="butterfly" aria-hidden="true">
   <svg class="wing" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
     <ellipse cx="50" cy="40" rx="3" ry="24" fill="#3E2A3D"/>
     <path d="M50 20 C 30 -5, 0 5, 6 30 C 10 45, 35 40, 50 25 Z" fill="#F0B84B"/>
@@ -508,22 +846,25 @@ body.dark-mode .fireflies-layer{ opacity:1; }
   </svg>
 </div>
 
-<div class="pollen" id="pollen"></div>
+<div class="pollen" id="pollen" aria-hidden="true"></div>
+<div class="weather-layer" id="weather-layer" aria-hidden="true"></div>
 <div class="fireflies-layer" id="fireflies-layer" aria-hidden="true"></div>
 
-<!-- ١. دوگمەی مۆدی تاریک + ٢. دوگمەی هاوبەشیکردن -->
+<!-- دوگمەکان: ڕۆژ/شەو، دەنگ، زمان، هاوبەشیکردن -->
 <div class="top-controls">
-  <button type="button" class="icon-btn dark-toggle-btn" id="dark-toggle" aria-label="گۆڕین بۆ مۆدی تاریک" title="مۆدی تاریک/ڕووناک">🌙</button>
-  <button type="button" class="icon-btn sound-btn" id="sound-toggle" aria-label="کردنەوەی دەنگی باران" title="دەنگی باران">🔇</button>
-  <button type="button" class="icon-btn share-btn" id="share-btn" aria-label="هاوبەشیکردنی بەستەری پەڕەکە" title="هاوبەشیکردن">🔗</button>
+  <button type="button" class="icon-btn dark-toggle-btn" id="dark-toggle">🌙</button>
+  <button type="button" class="icon-btn sound-btn" id="sound-toggle">🔇</button>
+  <button type="button" class="icon-btn lang-btn" id="lang-toggle">EN</button>
+  <button type="button" class="icon-btn share-btn" id="share-btn">🔗</button>
 </div>
 
-<h1 class="title">🌸 گوڵی هەژمارەکانم</h1>
-<p class="subtitle" id="progress-text">کرتە لەسەر پەڵێک بکە بۆ چوونە ناو هەژمارەکەت</p>
+<h1 class="title" id="page-title">🌸 گوڵی هەژمارەکانم</h1>
+<p class="bio" id="bio"></p>
+<p class="newroz-banner" id="newroz-banner"></p>
+<p class="subtitle" id="progress-text"></p>
 
 <div class="flower-stage" id="flower">
  <div class="flower-swing">
-  <div class="ground-patch" aria-hidden="true"></div>
   <div class="stem"></div>
   <div class="leaf left"></div>
   <div class="leaf right"></div>
@@ -539,9 +880,10 @@ body.dark-mode .fireflies-layer{ opacity:1; }
  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
 </div>
 
-<div class="hint">پەڵە پڕکراوەکان دەتبەن بۆ هەژمارەکەت</div>
-<div class="visit-counter" id="visit-counter" style="display:none;"></div>
+<div class="petal-label" id="petal-label" aria-hidden="true"></div>
+<div class="hint" id="hint"></div>
 
+<div class="burst-layer" id="burst-layer" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
@@ -556,32 +898,217 @@ body.dark-mode .fireflies-layer{ opacity:1; }
 
 <script>
 /* ====================================================================
-   لێرە هەژمارەکانت بنووسە 👇
-   بۆ هەر پەڵێک (0 تا 6) دەتوانیت: platform, handle, url دیاری بکەیت.
-   ئەگەر هەژمارت نەبوو بۆ هەندێک پەڵ، بیهێڵەرەوە بە null.
+   لێرە زانیارییەکانت بنووسە 👇
 ==================================================================== */
+
+/* یەک دێڕ دەربارەی خۆت، بە کوردی و ئینگلیزی. بۆ شاردنەوەی، بیکە بە '' */
+const PROFILE = {
+  // the name that goes on the contact card (vCard)
+  name: {
+    ckb: 'لەوەند کامەران',
+    en:  'Lawand Kamaran'
+  },
+  bio: {
+    ckb: 'ئەندازیار · یاریزانی چێس',
+    en:  'Engineer · Chess player'
+  }
+};
+
+/* بۆ هەر پەڵێک (0 تا 6): key (لە لیستی PLATFORMS خوارەوە), handle, url.
+   ئەگەر هەژمارت نەبوو بۆ هەندێک پەڵ، بیکە بە null.
+   newUntil: 'YYYY-MM-DD' نیشانەی "نوێ" تا ئەو ڕۆژە لەسەر پەڵەکە دادەنێت، پاشان خۆی ون دەبێت. */
+/* Logos: Simple Icons 16.41.0 (simpleicons.org, CC0).
+   color = logo colour, accent = colour of the click burst. */
+const PLATFORMS = {
+  instagram: { ckb:'ئینستاگرام', en:'Instagram', icon:'📷', color:'url(#ig-grad)', accent:'#DD2A7B',
+    path:'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077' },
+  tiktok: { ckb:'تیک‌تۆک', en:'TikTok', icon:'🎵', color:'#000000', accent:'#FE2C55',
+    path:'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.840-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.170-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z' },
+  x: { ckb:'ئێکس / تویتەر', en:'X / Twitter', icon:'🐦', color:'#000000', accent:'#8B98A5',
+    path:'M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z' },
+  youtube: { ckb:'یوتیوب', en:'YouTube', icon:'▶️', color:'#FF0000', accent:'#FF0000',
+    path:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z' },
+  facebook: { ckb:'فەیسبووک', en:'Facebook', icon:'📘', color:'#0866FF', accent:'#0866FF',
+    path:'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z' },
+  snapchat: { ckb:'سناپچات', en:'Snapchat', icon:'👻', color:'#FFFFFF', stroke:'#000000', bg:'#FFFC00', accent:'#F5D800',
+    path:'M12.206.793c.99 0 4.347.276 5.930 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.950-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.020l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z' },
+  telegram: { ckb:'تێلێگرام', en:'Telegram', icon:'✈️', color:'#26A5E4', accent:'#26A5E4',
+    path:'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.830-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z' },
+  whatsapp: { ckb:'واتساپ', en:'WhatsApp', icon:'💬', color:'#25D366', accent:'#25D366',
+    path:'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z' },
+  linkedin:  { ckb:'لینکدئین', en:'LinkedIn', icon:'💼', accent:'#0A66C2' },
+  github: { ckb:'گیتهەب', en:'GitHub', icon:'💻', color:'#181717', accent:'#A371F7',
+    path:'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12' },
+  pinterest: { ckb:'پینتەرست', en:'Pinterest', icon:'📌', color:'#E60023', accent:'#E60023',
+    path:'M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.550.535 6.607 0 11.985-5.365 11.985-11.987C23.970 5.390 18.592.026 11.985.026L12.017 0z' },
+  chess: { ckb:'چێس', en:'Chess.com', icon:'♟️', color:'#81B64C', accent:'#81B64C',
+    path:'M12 0a3.85 3.85 0 0 0-3.875 3.846A3.84 3.84 0 0 0 9.73 6.969l-2.79 1.850c0 .622.144 1.114.434 1.649H9.83c-.014.245-.014.549-.014.925 0 .025.003.048.006.071-.064 1.353-.507 3.472-3.620 5.842-.816.625-1.423 1.495-1.806 2.533a.33.33 0 0 0-.045.084 8.124 8.124 0 0 0-.39 2.516c0 .1.216 1.561 8.038 1.561s8.038-1.460 8.038-1.561c0-2.227-.824-4.048-2.240-5.133-4.034-3.080-3.586-5.740-3.644-6.838h2.458c.29-.535.434-1.027.434-1.649l-2.790-1.836a3.86 3.86 0 0 0 1.604-3.123A3.873 3.873 0 0 0 13.445.275c-.004-.002-.01.004-.015.004A3.76 3.76 0 0 0 12 0Z' },
+  other: { ckb:'تر', en:'Other', icon:'🌸', accent:'#E8829F' }
+};
+
 const accounts = [
-  { platform: 'ئینستاگرام', handle: '@l4wand_kamaran',  url: 'https://www.instagram.com/l4wand_kamaran/' },
-  { platform: 'پینتەرست',   handle: '@l4wand_',          url: 'https://www.pinterest.com/l4wand_/' },
-  { platform: 'چێس',        handle: 'lawandkamara',      url: 'https://www.chess.com/member/lawandkamara' },
-  { platform: 'گیتهەب',     handle: 'Lawand-eng',        url: 'https://github.com/Lawand-eng' },
-  { platform: 'تێلێگرام',   handle: '@l4wand',           url: 'https://t.me/l4wand' },
-  { platform: 'تیک‌تۆک',    handle: '@l4_1a',            url: 'https://www.tiktok.com/@l4_1a' },
-  { platform: 'فەیسبووک',   handle: 'lawand.kamaran.37', url: 'https://www.facebook.com/lawand.kamaran.37' },
+  { key: 'instagram', handle: '@l4wand_kamaran',  url: 'https://www.instagram.com/l4wand_kamaran/' },
+  { key: 'pinterest', handle: '@l4wand_',          url: 'https://www.pinterest.com/l4wand_/' },
+  { key: 'chess',     handle: 'lawandkamara',      url: 'https://www.chess.com/member/lawandkamara' },
+  { key: 'github',    handle: 'Lawand-eng',        url: 'https://github.com/Lawand-eng', newUntil: '2027-01-20' },
+  { key: 'telegram',  handle: '@l4wand',           url: 'https://t.me/l4wand' },
+  { key: 'tiktok',    handle: '@l4_1a',            url: 'https://www.tiktok.com/@l4_1a' },
+  { key: 'facebook',  handle: 'lawand.kamaran.37', url: 'https://www.facebook.com/lawand.kamaran.37' },
 ].map(acc => acc && {
-  platform: String(acc.platform || '').trim(),
+  key: PLATFORMS[acc.key] ? acc.key : 'other',
   handle: String(acc.handle || '').trim(),
-  url: normalizeUrl(acc.url)
+  url: normalizeUrl(acc.url),
+  newUntil: /^\d{4}-\d{2}-\d{2}$/.test(acc.newUntil || '') ? acc.newUntil : null
 });
+
+/* ---------- دەقەکانی پەڕەکە بە هەردوو زمان ---------- */
+const STRINGS = {
+  ckb: {
+    dir: 'rtl',
+    docTitle: 'گوڵی هەژمارەکانم',
+    heading: '🌸 گوڵی هەژمارەکانم',
+    progressNone: 'هێشتا هیچ هەژمارێک دانەنراوە',
+    progressAll: n => `🌼 هەموو ${n} هەژمارەکەم لێرەن — یەکێکیان هەڵبژێرە`,
+    progressSome: (f, n) => `${f} لە ${n} هەژمار ئامادەیە`,
+    hintHover: 'ماوس بخەرە سەر پەڵێک بۆ بینینی ناوەکەی، کرتەی لێبکە بۆ کردنەوە',
+    hintTouch: 'یەکجار دەستی لێبدە بۆ بینین، جارێکی تر بۆ کردنەوە',
+    tapAgain: 'جارێکی تر دەستی لێبدە بۆ کردنەوە',
+    opening: 'دەکرێتەوە…',
+    openAria: (p, h) => `کردنەوەی ${p}، ${h}`,
+    darkOn: 'گۆڕین بۆ مۆدی تاریک',
+    darkOff: 'گۆڕین بۆ مۆدی ڕووناک',
+    darkTitle: 'ڕۆژ / شەو',
+    soundOn: 'کردنەوەی دەنگی سروشت',
+    soundOff: 'کوژاندنەوەی دەنگی سروشت',
+    soundTitle: 'دەنگی سروشت',
+    langLabel: 'EN',
+    langAria: 'Switch to English',
+    langTitle: 'English',
+    shareAria: 'هاوبەشیکردنی پەڕەکە',
+    shareTitle: 'هاوبەشیکردنی پەڕەکە',
+    shareScan: 'بە کامێرای مۆبایلەکەت کۆدەکە بخوێنەوە',
+    shareSend: 'ناردن',
+    shareCopy: 'کۆپیکردنی بەستەر',
+    close: 'داخستن',
+    copied: 'بەستەرەکە کۆپی کرا ✅',
+    copyFail: 'کۆپیکردن سەرکەوتوو نەبوو',
+    qrLoading: 'دروستکردنی کۆد…',
+    qrFail: 'کۆدی QR دروست نەکرا — پێویستی بە ئینتەرنێتە',
+    localNote: 'ئەم پەڕەیە هێشتا لەسەر ئینتەرنێت دانەنراوە، بۆیە ئەم بەستەرە تەنها لەسەر ئەم ئامێرە کار دەکات.',
+    shareText: 'سەیری هەژمارە کۆمەڵایەتییەکانم بکە 🌸',
+    contacts: '👤 زیادکردن بۆ کۆنتاکتەکان',
+    contactsDone: 'کارتی کۆنتاکتەکە دابەزی ✅',
+    newBadge: 'نوێ',
+    newroz: '🔥 نەورۆزتان پیرۆز بێت',
+    baa: 'مەع!',
+    flowerPage: 'گوڵی هەژمارەکان'
+  },
+  en: {
+    dir: 'ltr',
+    docTitle: 'My Account Flower',
+    heading: '🌸 My Account Flower',
+    progressNone: 'No accounts added yet',
+    progressAll: n => `🌼 All ${n} of my accounts are here — pick one`,
+    progressSome: (f, n) => `${f} of ${n} accounts ready`,
+    hintHover: 'Hover over a petal to see its name, click to open it',
+    hintTouch: 'Tap once to see, tap again to open',
+    tapAgain: 'Tap again to open',
+    opening: 'Opening…',
+    openAria: (p, h) => `Open ${p}, ${h}`,
+    darkOn: 'Switch to dark mode',
+    darkOff: 'Switch to light mode',
+    darkTitle: 'Day / Night',
+    soundOn: 'Turn on nature sounds',
+    soundOff: 'Turn off nature sounds',
+    soundTitle: 'Nature sounds',
+    langLabel: 'کو',
+    langAria: 'گۆڕین بۆ کوردی',
+    langTitle: 'کوردی',
+    shareAria: 'Share this page',
+    shareTitle: 'Share this page',
+    shareScan: 'Scan the code with your phone camera',
+    shareSend: 'Send',
+    shareCopy: 'Copy link',
+    close: 'Close',
+    copied: 'Link copied ✅',
+    copyFail: 'Copy failed',
+    qrLoading: 'Making code…',
+    qrFail: "Couldn't make the QR code — it needs an internet connection",
+    localNote: "This page isn't online yet, so this link only works on this device.",
+    shareText: 'Check out my social accounts 🌸',
+    contacts: '👤 Add to contacts',
+    contactsDone: 'Contact card downloaded ✅',
+    newBadge: 'NEW',
+    newroz: '🔥 Happy Newroz',
+    baa: 'Baa!',
+    flowerPage: 'Account flower'
+  }
+};
+
+/* ---------- ڕێکخستنە گشتییەکان ---------- */
+const isMobile = window.matchMedia('(max-width: 640px)').matches
+  || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.innerWidth < 820);
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// Today's date, read fresh each time so the page follows the real calendar while it stays open.
+// For previewing, add ?date=2027-03-21 (Newroz), ?date=2027-01-10 (winter) … to the address.
+const DATE_OVERRIDE = (() => {
+  const m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(location.search);
+  if(!m) return null;
+  const d = new Date(m[1] + 'T12:00:00');
+  return isNaN(d) ? null : d;
+})();
+const today = () => DATE_OVERRIDE || new Date();
+
+// Seasons start on the real solstice/equinox days, as in the Kurdish solar calendar:
+// spring 21 March (1 Xakelêwe, Newroz), summer 22 June (1 Pûşper),
+// autumn 23 September (1 Rezber), winter 22 December (1 Befranbar).
+function seasonOf(date){
+  const md = (date.getMonth() + 1) * 100 + date.getDate();
+  if(md >= 1222 || md < 321) return 'winter';
+  if(md < 622) return 'spring';
+  if(md < 923) return 'summer';
+  return 'autumn';
+}
+function isNewrozOn(date){
+  return date.getMonth() === 2 && date.getDate() >= 20 && date.getDate() <= 22;
+}
+let SEASON = seasonOf(today());
+let IS_NEWROZ = isNewrozOn(today());
+document.body.classList.add('season-' + SEASON);
+if(IS_NEWROZ) document.body.classList.add('newroz');
+
+// A short buzz on phones that support it (Android). iPhones ignore it.
+function buzz(pattern){
+  if(navigator.vibrate){ try{ navigator.vibrate(pattern); }catch{} }
+}
+
+const LANG_KEY = 'gull-lang';         // localStorage: remembered between visits
+const THEME_KEY = 'gull-theme';       // sessionStorage: only until the tab closes
+const CONFETTI_KEY = 'gull-confetti'; // localStorage: confetti only on the first visit
+
+function storageGet(store, key){ try{ return window[store].getItem(key); }catch{ return null; } }
+function storageSet(store, key, value){ try{ window[store].setItem(key, value); }catch{} }
+
+let lang = storageGet('localStorage', LANG_KEY) === 'en' ? 'en' : 'ckb';
+const T = () => STRINGS[lang];
+const platformName = key => (PLATFORMS[key] || PLATFORMS.other)[lang];
+const platformOf = key => PLATFORMS[key] || PLATFORMS.other;
+
+// The real logo as inline SVG, or the emoji when there is no logo for that platform.
+function platformLogo(key){
+  const p = platformOf(key);
+  if(!p.path) return escapeHtml(p.icon);
+  const stroke = p.stroke ? ` stroke="${p.stroke}" stroke-width="1" stroke-linejoin="round"` : '';
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="${p.color}"${stroke} d="${p.path}"/></svg>`;
+}
 
 const overlay = document.getElementById('overlay');
 const modalContent = document.getElementById('modal-content');
+const labelEl = document.getElementById('petal-label');
+const flowerStage = document.getElementById('flower');
 
-const ICONS = {
-  'ئینستاگرام':'📷', 'تیک‌تۆک':'🎵', 'ئێکس / تویتەر':'🐦', 'یوتیوب':'▶️',
-  'فەیسبووک':'📘', 'سناپچات':'👻', 'تێلێگرام':'✈️', 'واتساپ':'💬',
-  'لینکدئین':'💼', 'گیتهەب':'💻', 'پینتەرست':'📌', 'چێس':'♟️', 'تر':'🌸'
-};
 function normalizeUrl(u){
   if(!u || typeof u !== 'string') return '#';
 
@@ -609,17 +1136,28 @@ function escapeHtml(s){
   }[c]));
 }
 
+/* ---------- پەڵەکان ---------- */
+function isNew(acc){
+  return !!acc.newUntil && today() <= new Date(acc.newUntil + 'T23:59:59');
+}
+
 function renderPetalIcons(){
   accounts.forEach((acc, i) => {
     const el = document.getElementById('icon-' + i);
     const petal = document.querySelector(`.petal[data-i="${i}"]`);
     if(!el || !petal) return;
     if(acc){
-      el.textContent = ICONS[acc.platform] || '🌸';
-      el.classList.remove('empty');
+      const p = platformOf(acc.key);
+      const fresh = isNew(acc);
+      el.innerHTML = platformLogo(acc.key)
+        + (fresh ? `<span class="new-badge">${escapeHtml(T().newBadge)}</span>` : '');
+      el.className = `petal-icon brand-${acc.key}${p.path ? ' has-logo' : ''}`;
+      el.style.background = p.bg || '';
+      petal.style.setProperty('--brand', p.accent || '#E8829F');
       petal.classList.remove('is-empty');
-      petal.setAttribute('role', 'button');
-      petal.setAttribute('aria-label', `کردنەوەی ${acc.platform}، ${acc.handle}`);
+      petal.setAttribute('role', 'link');
+      petal.setAttribute('aria-label',
+        T().openAria(platformName(acc.key), acc.handle) + (fresh ? ` (${T().newBadge})` : ''));
     } else {
       el.textContent = '+';
       el.classList.add('empty');
@@ -637,20 +1175,24 @@ function updateProgressText(){
   const filled = accounts.filter(Boolean).length;
   const el = document.getElementById('progress-text');
   if(filled === 0){
-    el.textContent = 'هێشتا هەژمارت لە کۆدەکەدا دانەنراوە';
+    el.textContent = T().progressNone;
   } else if(filled === total){
-    el.textContent = `🌼 هەموو ${total} هەژمارەکەت ئامادەن — کرتەیان لێبکە`;
+    el.textContent = T().progressAll(total);
     fireConfetti();
   } else {
-    el.textContent = `${filled} لە ${total} هەژمار ئامادەیە`;
+    el.textContent = T().progressSome(filled, total);
   }
 }
 
-/* ---------- ٢. کۆنفێتی کاتی تەواوکردن ---------- */
+/* ---------- کۆنفێتی: تەنها یەکەمجار کە کەسێک پەڕەکە دەکاتەوە ---------- */
 let confettiFired = false;
 function fireConfetti(){
   if(confettiFired) return;
   confettiFired = true;
+  if(prefersReducedMotion) return;
+  if(storageGet('localStorage', CONFETTI_KEY)) return;
+  storageSet('localStorage', CONFETTI_KEY, '1');
+
   const layer = document.getElementById('confetti-layer');
   if(!layer) return;
   const colors = ['#E8829F','#F3AFC0','#FFB52E','#F0C24B','#7FA274','#D9CBE6'];
@@ -663,17 +1205,14 @@ function fireConfetti(){
     const cy = (Math.sin(angle)*dist - 40).toFixed(0)+'px';
     const cr = (Math.random()*720-360).toFixed(0)+'deg';
     const color = colors[Math.floor(Math.random()*colors.length)];
-    const delay = (Math.random()*0.25).toFixed(2);
+    const delay = (0.9 + Math.random()*0.25).toFixed(2); // after the petals bloom
     html += `<div class="confetti-piece" style="background:${color}; --cx:${cx}; --cy:${cy}; --cr:${cr}; animation-delay:${delay}s;"></div>`;
   }
   layer.innerHTML = html;
-  setTimeout(() => { layer.innerHTML = ''; }, 2000);
+  setTimeout(() => { layer.innerHTML = ''; }, 3000);
 }
 
-/* ---------- گونجاندن بۆ مۆبایل: کەمکردنەوەی ژمارەی خاڵە جوڵاوەکان ---------- */
-const isMobile = window.matchMedia('(max-width: 640px)').matches
-  || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.innerWidth < 820);
-
+/* ---------- تۆز، ئەستێرە، کرمی ڕووناکی، گیا ---------- */
 function buildPollen(){
   const layer = document.getElementById('pollen');
   const count = isMobile ? 7 : 14;
@@ -687,9 +1226,7 @@ function buildPollen(){
   }
   layer.innerHTML = html;
 }
-buildPollen();
 
-/* ---------- ١. ئەستێرەکانی شەو ---------- */
 function buildStars(){
   const layer = document.getElementById('stars-layer');
   if(!layer) return;
@@ -705,9 +1242,7 @@ function buildStars(){
   }
   layer.innerHTML = html;
 }
-buildStars();
 
-/* ---------- ٣. کرمی ڕووناکی ---------- */
 function buildFireflies(){
   const layer = document.getElementById('fireflies-layer');
   if(!layer) return;
@@ -729,8 +1264,347 @@ function buildFireflies(){
   }
   layer.innerHTML = html;
 }
-buildFireflies();
 
+function buildGrass(){
+  const g = document.getElementById('grass');
+  if(!g) return;
+  const count = isMobile ? 45 : 90;
+  const colors = ['#7FA274', '#4F6B49', '#A9CF6F', '#6A8F5E'];
+  let html = '';
+  for(let i=0;i<count;i++){
+    const x = (i / count) * 1220 - 10 + Math.random()*10;
+    const base = 640 + Math.random()*62;              // further back = higher up, shorter
+    const h = (base - 600) * (0.45 + Math.random()*0.5);
+    const w = 4 + Math.random()*5;
+    const bend = Math.random()*12 - 6;
+    const d = `M${(x-w/2).toFixed(1)},${base.toFixed(1)} `
+            + `Q${(x+bend*0.3).toFixed(1)},${(base-h*0.6).toFixed(1)} ${(x+bend).toFixed(1)},${(base-h).toFixed(1)} `
+            + `Q${(x+w*0.2+bend*0.3).toFixed(1)},${(base-h*0.5).toFixed(1)} ${(x+w/2).toFixed(1)},${base.toFixed(1)} Z`;
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    const k = (0.6 + Math.random()*0.8).toFixed(2);
+    html += `<path class="grass-blade" d="${d}" fill="${color}" style="--k:${k}"/>`;
+  }
+  g.innerHTML = html;
+}
+
+buildPollen();
+buildStars();
+buildFireflies();
+buildGrass();
+
+/* ---------- وەرزەکان: بەفر، گەڵای پاییز، گوڵی بەهار، لووتکەی بەفراوی ---------- */
+function buildWeather(){
+  const layer = document.getElementById('weather-layer');
+  if(!layer || prefersReducedMotion) return;
+  let html = '';
+  if(SEASON === 'winter'){
+    const count = isMobile ? 18 : 38;
+    for(let i=0;i<count;i++){
+      const size = (2 + Math.random()*4).toFixed(1);
+      const dur = (8 + Math.random()*9).toFixed(1);
+      const delay = (Math.random()*17).toFixed(1);
+      const dx = (Math.random()*80 - 40).toFixed(0) + 'px';
+      const op = (0.55 + Math.random()*0.4).toFixed(2);
+      html += `<div class="flake" style="left:${(Math.random()*100).toFixed(1)}%; width:${size}px; height:${size}px; opacity:${op}; --dx:${dx}; animation-duration:${dur}s; animation-delay:-${delay}s;"></div>`;
+    }
+  } else if(SEASON === 'autumn'){
+    const colors = ['#D9822B', '#B5542D', '#E3A33B', '#C9662F', '#E8B04B'];
+    const count = isMobile ? 6 : 12;
+    for(let i=0;i<count;i++){
+      const size = (10 + Math.random()*7).toFixed(1);
+      const dur = (11 + Math.random()*8).toFixed(1);
+      const delay = (Math.random()*19).toFixed(1);
+      const dx = (Math.random()*240 - 120).toFixed(0) + 'px';
+      const rot = (360 + Math.random()*540).toFixed(0) + 'deg';
+      const c = colors[Math.floor(Math.random()*colors.length)];
+      html += `<div class="fall-leaf" style="left:${(Math.random()*100).toFixed(1)}%; width:${size}px; height:${(size*0.6).toFixed(1)}px; background:${c}; --dx:${dx}; --rot:${rot}; animation-duration:${dur}s; animation-delay:-${delay}s;"></div>`;
+    }
+  }
+  layer.innerHTML = html;
+}
+
+// White caps on every mountain peak, worked out from the mountain outlines.
+function buildSnowcaps(){
+  [['mtn-far', 'caps-far', 42], ['mtn-near', 'caps-near', 30]].forEach(([polyId, groupId, depth]) => {
+    const poly = document.getElementById(polyId);
+    const group = document.getElementById(groupId);
+    if(!poly || !group) return;
+    const pts = poly.getAttribute('points').trim().split(/\s+/).map(s => s.split(',').map(Number));
+    let html = '';
+    for(let i=1;i<pts.length-1;i++){
+      const L = pts[i-1], P = pts[i], R = pts[i+1];
+      if(!(P[1] < L[1] && P[1] < R[1])) continue; // not a peak
+      const d = Math.min(depth, (L[1]-P[1])*0.6, (R[1]-P[1])*0.6);
+      const y = P[1] + d;
+      const xl = P[0] + (L[0]-P[0]) * d / (L[1]-P[1]);
+      const xr = P[0] + (R[0]-P[0]) * d / (R[1]-P[1]);
+      const edge = [];
+      for(let k=1;k<5;k++){
+        const x = xr + (xl - xr) * k / 5;
+        const yy = y + (k % 2 ? -d*0.28 : d*0.1);
+        edge.push(`${x.toFixed(1)},${yy.toFixed(1)}`);
+      }
+      html += `<polygon points="${P[0]},${P[1]} ${xr.toFixed(1)},${y.toFixed(1)} ${edge.join(' ')} ${xl.toFixed(1)},${y.toFixed(1)}"/>`;
+    }
+    group.innerHTML = html;
+  });
+}
+
+function buildSpringFlowers(){
+  const g = document.getElementById('spring-flowers');
+  if(!g) return;
+  if(SEASON !== 'spring'){ g.innerHTML = ''; return; }
+  const colors = ['#F3AFC0', '#FFFFFF', '#E8829F', '#D9CBE6', '#FFE07A'];
+  const count = isMobile ? 28 : 55;
+  let html = '';
+  for(let i=0;i<count;i++){
+    const x = Math.random()*1200;
+    const y = 545 + Math.random()*150;
+    const r = 1.6 + (y - 545) / 150 * 3;   // nearer = bigger
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    html += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="${r.toFixed(1)}" fill="${c}"/><circle r="${(r*0.4).toFixed(1)}" fill="#FFB52E"/></g>`;
+  }
+  g.innerHTML = html;
+}
+
+/* ---------- نەورۆز: ئاگر لەسەر لووتکەکان ---------- */
+function buildNewrozFire(){
+  const g = document.getElementById('newroz-fire');
+  if(!g) return;
+  if(!IS_NEWROZ){ g.innerHTML = ''; return; }
+  const peaks = [[470, 220], [760, 250], [840, 330], [140, 290], [1080, 270]];
+  g.innerHTML = peaks.map(([x, y]) => {
+    let sparks = '';
+    for(let s=0;s<3;s++){
+      const sx = (Math.random()*16 - 8).toFixed(0) + 'px';
+      sparks += `<circle class="spark" cx="${(Math.random()*6-3).toFixed(1)}" cy="-18" r="1.3" fill="#FFD45A" style="--sx:${sx}; animation-delay:-${(Math.random()*1.6).toFixed(2)}s"/>`;
+    }
+    return `<g transform="translate(${x},${y + 2})">
+      <circle class="fire-glow" cy="-12" r="30" fill="url(#fireGlow)"/>
+      <path class="flame f1" d="M0,0 C-9,-3 -8,-15 0,-30 C8,-15 9,-3 0,0Z" fill="#E8452C"/>
+      <path class="flame f2" d="M0,0 C-6,-2 -6,-11 0,-22 C6,-11 6,-2 0,0Z" fill="#FF9F1C"/>
+      <path class="flame f3" d="M0,0 C-3,-1 -3,-6 0,-13 C3,-6 3,-1 0,0Z" fill="#FFD45A"/>
+      ${sparks}
+    </g>`;
+  }).join('');
+}
+
+/* ---------- قۆناغی ڕاستەقینەی مانگ ---------- */
+function moonPhase(date){
+  const synodic = 29.530588853;
+  const knownNew = Date.UTC(2000, 0, 6, 18, 14); // a known new moon
+  const days = (date.getTime() - knownNew) / 86400000;
+  return ((days % synodic) + synodic) % synodic / synodic; // 0 = new, 0.5 = full
+}
+function drawMoon(){
+  const p = moonPhase(today());
+  const c = Math.cos(2 * Math.PI * p);
+  const rx = Math.abs(c).toFixed(4);
+  const illum = (1 - c) / 2;
+  let d = '';
+  if(illum > 0.015){
+    d = p < 0.5
+      ? `M0,-1 A1,1 0 0 1 0,1 A${rx},1 0 0 ${c > 0 ? 0 : 1} 0,-1 Z`   // waxing: right side lit
+      : `M0,-1 A1,1 0 0 0 0,1 A${rx},1 0 0 ${c > 0 ? 1 : 0} 0,-1 Z`;  // waning: left side lit
+  }
+  document.getElementById('moon-lit').setAttribute('d', d);
+  document.getElementById('moon-clip').setAttribute('d', d);
+  document.querySelector('.scene-bg').style.setProperty('--moon-light', (0.2 + illum * 0.8).toFixed(2));
+}
+
+buildWeather();
+buildSnowcaps();
+buildSpringFlowers();
+buildNewrozFire();
+drawMoon();
+
+// While the page stays open, check the calendar every minute: when the season
+// (or Newroz) changes, the scene changes with it, and the moon keeps its phase.
+setInterval(() => {
+  const d = today();
+  const season = seasonOf(d);
+  const newroz = isNewrozOn(d);
+  if(season !== SEASON){
+    document.body.classList.remove('season-' + SEASON);
+    SEASON = season;
+    document.body.classList.add('season-' + SEASON);
+    buildWeather();
+    buildSpringFlowers();
+  }
+  if(newroz !== IS_NEWROZ){
+    IS_NEWROZ = newroz;
+    document.body.classList.toggle('newroz', newroz);
+    buildNewrozFire();
+  }
+  drawMoon();
+}, 60 * 1000);
+
+/* ---------- ئەستێرەی کلکدار (تەنها شەو) ---------- */
+if(!prefersReducedMotion){
+  (function shootingStars(){
+    setTimeout(() => {
+      if(!document.hidden && document.body.classList.contains('dark-mode')){
+        const layer = document.getElementById('stars-layer');
+        const s = document.createElement('div');
+        s.className = 'shooting-star';
+        s.style.top = (4 + Math.random()*30).toFixed(1) + '%';
+        s.style.left = (35 + Math.random()*60).toFixed(1) + '%';
+        s.style.setProperty('--a', (-(18 + Math.random()*20)).toFixed(0) + 'deg');
+        layer.appendChild(s);
+        setTimeout(() => s.remove(), 1300);
+      }
+      shootingStars();
+    }, 5000 + Math.random()*9000);
+  })();
+}
+
+/* ---------- مەڕەکە: کرتەی لێبکە ---------- */
+const sheepEl = document.getElementById('sheep');
+sheepEl.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if(!prefersReducedMotion) replayClass(sheepEl, 'jump');
+  Sound.baa();
+  buzz([20, 50, 20]);
+
+  const r = sheepEl.getBoundingClientRect();
+  const bubble = document.createElement('div');
+  bubble.className = 'sheep-bubble';
+  bubble.textContent = T().baa;
+  bubble.style.left = (r.left + r.width * 0.25).toFixed(0) + 'px';
+  bubble.style.top = (r.top - 8).toFixed(0) + 'px';
+  document.body.appendChild(bubble);
+  setTimeout(() => bubble.remove(), 1400);
+});
+
+/* ---------- پەپوولەکە: کرتەی لێبکە، لەسەر گوڵەکە دەنیشێتەوە ---------- */
+const butterflyEl = document.querySelector('.butterfly');
+let butterflyBusy = false;
+butterflyEl.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if(butterflyBusy || prefersReducedMotion) return;
+  butterflyBusy = true;
+  buzz(15);
+
+  // Freeze it where it is, then glide to the top of the flower's centre.
+  const r = butterflyEl.getBoundingClientRect();
+  butterflyEl.style.animation = 'none';
+  butterflyEl.style.transform = `translate(${r.left}px, ${r.top}px)`;
+  butterflyEl.style.pointerEvents = 'none';
+  void butterflyEl.offsetWidth;
+
+  const c = flowerCenter.getBoundingClientRect();
+  const x = c.left + c.width / 2 - r.width / 2;
+  const y = c.top - r.height * 0.45;
+  butterflyEl.style.transition = 'transform 1.6s cubic-bezier(.45,.05,.25,1)';
+  butterflyEl.style.transform = `translate(${x}px, ${y}px) rotate(0deg)`;
+  setTimeout(() => butterflyEl.classList.add('landed'), 1600);
+
+  // Rest for a few seconds, then fly off and start the usual route again.
+  setTimeout(() => {
+    butterflyEl.classList.remove('landed');
+    butterflyEl.style.transition = 'transform 2s cubic-bezier(.5,0,.75,.4)';
+    butterflyEl.style.transform = `translate(${window.innerWidth + 80}px, -90px) rotate(20deg)`;
+    setTimeout(() => {
+      butterflyEl.style.transition = '';
+      butterflyEl.style.transform = '';
+      butterflyEl.style.animation = '';
+      butterflyEl.style.pointerEvents = '';
+      butterflyBusy = false;
+    }, 2100);
+  }, 1600 + 5500);
+});
+
+/* ---------- ناوی هەژمار لە ژێر گوڵەکە ---------- */
+let labelState = null; // { i, extra } of what the label shows now
+
+function showLabel(i, extra){
+  const acc = accounts[i];
+  if(!acc) return;
+  const stat = liveStats[i] && liveStats[i][lang];
+  labelEl.innerHTML =
+    `<span class="pl-logo">${platformLogo(acc.key)}</span>` +
+    `<b>${escapeHtml(platformName(acc.key))}</b>` +
+    `<bdi class="pl-handle">${escapeHtml(acc.handle)}</bdi>` +
+    (extra ? `<span class="pl-extra">${escapeHtml(extra)}</span>` : '') +
+    (stat ? `<span class="pl-stat">${escapeHtml(stat)}</span>` : '');
+  labelEl.classList.add('show');
+  labelState = { i, extra };
+}
+function hideLabel(){ labelEl.classList.remove('show'); labelState = null; }
+
+/* ---------- زانیاریی زیندوو: ڕەیتینگی چێس و پرۆژەکانی گیتهەب ---------- */
+const liveStats = {}; // petal index -> { ckb, en }
+const STATS_TTL = 30 * 60 * 1000; // ask the sites again at most every 30 minutes
+
+async function getJSON(url){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7000);
+  try{
+    const res = await fetch(url, { signal: ctrl.signal });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+const STAT_SOURCES = {
+  chess: async user => {
+    const d = await getJSON(`https://api.chess.com/pub/player/${encodeURIComponent(user)}/stats`);
+    // Shows the first two of these that have a rating (Rapid and Bullet first).
+    const modes = [
+      ['chess_rapid',  'ڕاپید',  'Rapid'],
+      ['chess_bullet', 'بوڵێت',  'Bullet'],
+      ['chess_blitz',  'بلیتز',  'Blitz'],
+      ['chess_daily',  'ڕۆژانە', 'Daily']
+    ].filter(([k]) => d[k] && d[k].last && typeof d[k].last.rating === 'number').slice(0, 2);
+    if(!modes.length) return null;
+    return {
+      ckb: '♟️ ' + modes.map(([k, c]) => `${c}: ${d[k].last.rating}`).join(' · '),
+      en:  '♟️ ' + modes.map(([k, , e]) => `${e}: ${d[k].last.rating}`).join(' · ')
+    };
+  },
+  github: async user => {
+    const d = await getJSON(`https://api.github.com/users/${encodeURIComponent(user)}`);
+    if(typeof d.public_repos !== 'number') return null;
+    return {
+      ckb: `📦 ${d.public_repos} پرۆژە · ${d.followers} شوێنکەوتوو`,
+      en:  `📦 ${d.public_repos} repos · ${d.followers} followers`
+    };
+  }
+};
+
+function usernameFromUrl(url){
+  try{
+    const parts = new URL(url).pathname.split('/').filter(Boolean);
+    return parts[parts.length - 1] || null;
+  }catch{ return null; }
+}
+
+async function loadLiveStats(){
+  for(const [i, acc] of accounts.entries()){
+    if(!acc || !STAT_SOURCES[acc.key]) continue;
+    const user = usernameFromUrl(acc.url);
+    if(!user) continue;
+    const cacheKey = `gull-stats-${acc.key}-${user}`;
+    try{
+      const cached = JSON.parse(storageGet('sessionStorage', cacheKey) || 'null');
+      if(cached && Date.now() - cached.t < STATS_TTL){
+        liveStats[i] = cached.v;
+      } else {
+        const v = await STAT_SOURCES[acc.key](user);
+        if(!v) continue;
+        liveStats[i] = v;
+        storageSet('sessionStorage', cacheKey, JSON.stringify({ t: Date.now(), v }));
+      }
+      if(labelState && labelState.i === i) showLabel(i, labelState.extra);
+    }catch{
+      // offline or the site said no: the label simply shows no numbers
+    }
+  }
+}
+
+/* ---------- کرتەکردن لە پەڵ ---------- */
 function burstSparkle(petalEl){
   const s = document.createElement('div');
   s.className = 'sparkle';
@@ -738,23 +1612,170 @@ function burstSparkle(petalEl){
   setTimeout(() => s.remove(), 600);
 }
 
-let lastFocusedElement = null;
-let activePetalEl = null;
+let selectedPetal = null;
 
+function deselectPetal(){
+  if(!selectedPetal) return;
+  selectedPetal.classList.remove('is-front');
+  selectedPetal = null;
+  hideLabel();
+}
+
+// Touch: first tap brings the petal forward and names it.
+function selectPetal(petal){
+  deselectPetal();
+  selectedPetal = petal;
+  petal.classList.add('is-front');
+  burstSparkle(petal);
+  buzz(10);
+  showLabel(Number(petal.dataset.i), T().tapAgain);
+}
+
+const burstLayer = document.getElementById('burst-layer');
+const flowerCenter = document.querySelector('.flower-center');
+const LAUNCH_DELAY = 460; // ms of animation before the new tab opens (well inside browsers' popup allowance)
+
+// Remove and re-add a class so its animation plays again from the start.
+function replayClass(el, cls){
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+// Ring, tiny petals and a floating logo, bursting from the petal's logo.
+function burstFrom(iconEl, key){
+  const r = iconEl.getBoundingClientRect();
+  const x = (r.left + r.width / 2).toFixed(1);
+  const y = (r.top + r.height / 2).toFixed(1);
+  const p = platformOf(key);
+  const accent = p.accent || '#E8829F';
+  const colors = [accent, accent, accent, '#F3AFC0', '#E8829F', '#FFD45A'];
+  const count = isMobile ? 12 : 18;
+
+  let html = `<div class="burst-ring" style="left:${x}px; top:${y}px; --c:${accent};"></div>`
+           + `<div class="burst-ring late" style="left:${x}px; top:${y}px; --c:#FFD45A;"></div>`;
+  for(let i=0;i<count;i++){
+    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.35;
+    const dist = 70 + Math.random() * 80;
+    const dx = (Math.cos(angle) * dist).toFixed(0) + 'px';
+    const dy = (Math.sin(angle) * dist).toFixed(0) + 'px';
+    const rot = (Math.random() * 540 - 270).toFixed(0) + 'deg';
+    const w = (6 + Math.random() * 6).toFixed(1) + 'px';
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const delay = (Math.random() * 70).toFixed(0);
+    html += `<div class="burst-bit" style="left:${x}px; top:${y}px; --c:${c}; --dx:${dx}; --dy:${dy}; --rot:${rot}; --w:${w}; animation-delay:${delay}ms;"></div>`;
+  }
+  html += `<div class="burst-logo brand-${key}" style="left:${x}px; top:${y}px; --c:${accent};${p.bg ? ` background:${p.bg};` : ''}">${platformLogo(key)}</div>`;
+
+  const wrap = document.createElement('div');
+  wrap.innerHTML = html;
+  burstLayer.appendChild(wrap);
+  setTimeout(() => wrap.remove(), 1100);
+}
+
+function openUrl(url){
+  const w = window.open(url, '_blank');
+  if(w){ w.opener = null; }
+  else { window.location.href = url; } // pop-up blocked: open it here instead
+}
+
+// Plays the click animation, then opens the account in a new tab.
+function openPetal(petal){
+  const i = Number(petal.dataset.i);
+  const acc = accounts[i];
+  if(!acc || acc.url === '#') return;
+  if(petal.dataset.launching) return;
+
+  if(prefersReducedMotion){
+    openUrl(acc.url);
+    deselectPetal();
+    return;
+  }
+
+  petal.dataset.launching = '1';
+  const front = petal.classList.contains('is-front');
+  petal.style.setProperty('--s0', front ? '1.85' : (canHover ? '1.06' : '1'));
+  petal.classList.add('bloomed');
+  replayClass(petal, 'is-launching');
+  replayClass(flowerCenter, 'pulse');
+  burstFrom(petal.querySelector('.petal-icon'), acc.key);
+  buzz([12, 40, 18]);
+  showLabel(i, T().opening);
+
+  setTimeout(() => openUrl(acc.url), LAUNCH_DELAY);
+  setTimeout(() => {
+    petal.classList.remove('is-launching');
+    delete petal.dataset.launching;
+    if(selectedPetal === petal){
+      selectedPetal = null;
+      petal.classList.remove('is-front'); // shrinks back smoothly via its transition
+    }
+    hideLabel();
+  }, 900);
+}
+
+document.querySelectorAll('.petal').forEach(petal => {
+  const i = Number(petal.dataset.i);
+
+  // Once the bloom animation ends, drop it so hover/active transforms can take over.
+  petal.addEventListener('animationend', (e) => {
+    if(e.animationName === 'bloom') petal.classList.add('bloomed');
+  });
+
+  petal.addEventListener('mouseenter', () => { if(canHover && accounts[i]) showLabel(i); });
+  petal.addEventListener('mouseleave', () => {
+    if(!canHover) return;
+    if(selectedPetal) showLabel(Number(selectedPetal.dataset.i), T().tapAgain);
+    else hideLabel();
+  });
+  petal.addEventListener('focus', () => { if(accounts[i]) showLabel(i); });
+  petal.addEventListener('blur', () => { if(!selectedPetal) hideLabel(); });
+
+  petal.addEventListener('click', (e) => {
+    if(!accounts[i]) return;
+    const touchLike = e.pointerType ? e.pointerType !== 'mouse' : !canHover;
+    if(!touchLike || selectedPetal === petal){
+      openPetal(petal);
+    } else {
+      selectPetal(petal);
+    }
+  });
+  petal.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openPetal(petal);
+    }
+  });
+});
+
+// Tapping anywhere else puts the selected petal back.
+document.addEventListener('click', (e) => {
+  if(selectedPetal && !e.target.closest('.petal')) deselectPetal();
+});
+
+/* ---------- پەنجەرە (بۆ هاوبەشیکردن) ---------- */
+let lastFocusedElement = null;
+
+function openModal(html){
+  lastFocusedElement = document.activeElement;
+  modalContent.innerHTML = html;
+  overlay.classList.add('show');
+}
 function closeModal(){
   overlay.classList.remove('show');
-  if(activePetalEl){
-    activePetalEl.classList.remove('is-front');
-    activePetalEl = null;
-  }
+  modalContent.innerHTML = '';
   if(lastFocusedElement && typeof lastFocusedElement.focus === 'function'){
     lastFocusedElement.focus();
   }
   lastFocusedElement = null;
 }
 overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+
 document.addEventListener('keydown', (e) => {
-  if(!overlay.classList.contains('show')) return;
+  if(!overlay.classList.contains('show')){
+    if(e.key === 'Escape') deselectPetal();
+    return;
+  }
 
   if(e.key === 'Escape'){
     closeModal();
@@ -780,77 +1801,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-function openAccountModal(acc){
-  lastFocusedElement = document.activeElement;
-
-  modalContent.innerHTML = `
-    <h3 id="modal-title">${ICONS[acc.platform] || '🌸'} <span class="modal-account-name">${escapeHtml(acc.platform)}</span></h3>
-    <div class="modal-account-handle">${escapeHtml(acc.handle)}</div>
-    <div class="modal-actions">
-      <button class="btn btn-secondary" id="modal-cancel">داخستن</button>
-      <button class="btn btn-primary" id="modal-open">کردنەوە</button>
-    </div>
-  `;
-  overlay.classList.add('show');
-  document.getElementById('modal-cancel').addEventListener('click', closeModal);
-  document.getElementById('modal-open').addEventListener('click', () => {
-    const url = normalizeUrl(acc.url);
-
-    if(url === '#'){
-      closeModal();
-      return;
-    }
-
-    const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
-    if(newWindow) newWindow.opener = null;
-    closeModal();
-  });
-  document.getElementById('modal-open').focus();
-}
-
-function activatePetal(petal){
-  const i = Number(petal.dataset.i);
-  const acc = accounts[i];
-  if(!acc) return;
-
-  if(activePetalEl && activePetalEl !== petal){
-    activePetalEl.classList.remove('is-front');
-  }
-  activePetalEl = petal;
-  petal.style.animation = 'none';
-  petal.classList.add('is-front');
-
-  burstSparkle(petal);
-  setTimeout(() => openAccountModal(acc), 420);
-}
-
-document.querySelectorAll('.petal').forEach(petal => {
-  petal.addEventListener('click', () => activatePetal(petal));
-  petal.addEventListener('keydown', (e) => {
-    if(e.key === 'Enter' || e.key === ' '){
-      e.preventDefault();
-      activatePetal(petal);
-    }
-  });
-});
-
-renderPetalIcons();
-
-/* ---------- ١. مۆدی تاریک (Dark mode) ---------- */
-const darkToggleBtn = document.getElementById('dark-toggle');
-function applyDarkMode(isDark){
-  document.body.classList.toggle('dark-mode', isDark);
-  darkToggleBtn.textContent = isDark ? '☀️' : '🌙';
-  darkToggleBtn.setAttribute('aria-label', isDark ? 'گۆڕین بۆ مۆدی ڕووناک' : 'گۆڕین بۆ مۆدی تاریک');
-}
-const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyDarkMode(!!prefersDark);
-darkToggleBtn.addEventListener('click', () => {
-  applyDarkMode(!document.body.classList.contains('dark-mode'));
-});
-
-/* ---------- ٢. هاوبەشیکردنی بەستەری پەڕەکە (Share) ---------- */
-const shareBtn = document.getElementById('share-btn');
+/* ---------- ئاگادارکردنەوەی بچووک ---------- */
 const toastEl = document.getElementById('toast');
 let toastTimer = null;
 function showToast(msg){
@@ -859,207 +1810,495 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
 }
-shareBtn.addEventListener('click', async () => {
-  const shareData = {
-    title: document.title,
-    text: 'سەیری هەژمارە کۆمەڵایەتییەکانم بکە 🌸',
-    url: window.location.href
-  };
+
+/* ---------- هاوبەشیکردن + کۆدی QR ---------- */
+let qrLibPromise = null;
+function loadQrLib(){
+  if(window.qrcode) return Promise.resolve(window.qrcode);
+  if(qrLibPromise) return qrLibPromise;
+  qrLibPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
+    s.async = true;
+    s.onload = () => window.qrcode ? resolve(window.qrcode) : reject(new Error('qrcode missing'));
+    s.onerror = () => { qrLibPromise = null; reject(new Error('qrcode load failed')); };
+    document.head.appendChild(s);
+  });
+  return qrLibPromise;
+}
+
+async function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(text); return true; }catch{}
+  }
   try{
-    if(navigator.share){
-      await navigator.share(shareData);
-    } else if(navigator.clipboard && navigator.clipboard.writeText){
-      await navigator.clipboard.writeText(shareData.url);
-      showToast('بەستەرەکە کۆپی کرا ✅');
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch{
+    return false;
+  }
+}
+
+/* ---------- کارتی کۆنتاکت (vCard): هەموو هەژمارەکان بە یەک کرتە دەچنە کۆنتاکتەکان ---------- */
+function downloadVCard(){
+  const esc = s => String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  const nameEn = (PROFILE.name && PROFILE.name.en) || 'My accounts';
+  const fullName = (PROFILE.name && PROFILE.name[lang]) || nameEn;
+  const parts = nameEn.trim().split(/\s+/);
+  const last = parts.length > 1 ? parts.pop() : '';
+  const first = parts.join(' ');
+
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `N:${esc(last)};${esc(first)};;;`,
+    `FN:${esc(fullName)}`
+  ];
+  const bio = PROFILE.bio && PROFILE.bio[lang];
+  if(bio) lines.push(`NOTE:${esc(bio)}`);
+
+  let n = 1;
+  const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if(!isLocal){
+    lines.push(`item${n}.URL:${location.href}`, `item${n}.X-ABLabel:${esc(T().flowerPage)}`);
+    n++;
+  }
+  accounts.forEach(acc => {
+    if(!acc || acc.url === '#') return;
+    lines.push(`item${n}.URL:${acc.url}`, `item${n}.X-ABLabel:${esc(platformOf(acc.key).en)}`);
+    n++;
+  });
+  lines.push('END:VCARD');
+
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/vcard;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (nameEn.replace(/[^\w-]+/g, '-') || 'contact') + '.vcf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+function openShareModal(){
+  const t = T();
+  const url = window.location.href;
+  const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
+  openModal(`
+    <h3 id="modal-title">🔗 ${escapeHtml(t.shareTitle)}</h3>
+    <div class="qr-box" id="qr-box">${escapeHtml(t.qrLoading)}</div>
+    <p class="qr-caption">${escapeHtml(t.shareScan)}</p>
+    <div class="share-url">${escapeHtml(url)}</div>
+    ${isLocal ? `<p class="share-note">${escapeHtml(t.localNote)}</p>` : ''}
+    <div class="modal-actions">
+      ${navigator.share ? `<button type="button" class="btn btn-primary" id="share-native">${escapeHtml(t.shareSend)}</button>` : ''}
+      <button type="button" class="btn ${navigator.share ? 'btn-secondary' : 'btn-primary'}" id="share-copy">${escapeHtml(t.shareCopy)}</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-contact" id="share-vcard">${escapeHtml(t.contacts)}</button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="modal-close">${escapeHtml(t.close)}</button>
+    </div>
+  `);
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('share-vcard').addEventListener('click', () => {
+    downloadVCard();
+    showToast(T().contactsDone);
+  });
+  document.getElementById('share-copy').addEventListener('click', async () => {
+    showToast(await copyText(url) ? T().copied : T().copyFail);
+  });
+  const nativeBtn = document.getElementById('share-native');
+  if(nativeBtn){
+    nativeBtn.addEventListener('click', async () => {
+      try{
+        await navigator.share({ title: document.title, text: T().shareText, url });
+      }catch(err){
+        if(err && err.name !== 'AbortError') showToast(T().copyFail);
+      }
+    });
+  }
+  (nativeBtn || document.getElementById('share-copy')).focus();
+
+  loadQrLib().then(qrcode => {
+    const box = document.getElementById('qr-box');
+    if(!box) return; // window was closed meanwhile
+    if(qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']){
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    }
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    box.innerHTML = qr.createSvgTag(4, 0);
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', 'QR');
+  }).catch(() => {
+    const box = document.getElementById('qr-box');
+    if(box) box.textContent = T().qrFail;
+  });
+}
+document.getElementById('share-btn').addEventListener('click', openShareModal);
+
+/* ---------- دەنگی سروشت: بە ڕۆژ باڵندە، بە شەو سیسرک، هەردووکیان لەگەڵ با ---------- */
+const Sound = (() => {
+  let ctx = null, master = null, current = null;
+
+  function ensureCtx(){
+    if(!ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.9;
+      master.connect(ctx.destination);
+    }
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function noiseBuffer(sec){
+    const size = Math.floor(ctx.sampleRate * sec);
+    const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let i=0;i<size;i++) data[i] = Math.random()*2 - 1;
+    return buffer;
+  }
+
+  // Run fn later, unless this sound set was stopped. While the tab is hidden, wait.
+  function later(run, fn, ms){
+    setTimeout(() => {
+      if(!run.alive) return;
+      if(document.hidden){ later(run, fn, 1000); return; }
+      fn();
+    }, ms);
+  }
+
+  function panned(run, value){
+    if(!ctx.createStereoPanner) return run.bus;
+    const p = ctx.createStereoPanner();
+    p.pan.value = value;
+    p.connect(run.bus);
+    return p;
+  }
+
+  // Soft wind: low-passed noise that slowly swells and fades.
+  function startWind(run){
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer(4);
+    src.loop = true;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 420;
+    lp.Q.value = 0.7;
+    const g = ctx.createGain();
+    g.gain.value = 0.1;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.07;
+    const lfoAmount = ctx.createGain();
+    lfoAmount.gain.value = 0.06;
+    lfo.connect(lfoAmount);
+    lfoAmount.connect(g.gain);
+    src.connect(lp); lp.connect(g); g.connect(run.bus);
+    src.start(); lfo.start();
+    run.sources.push(src, lfo);
+  }
+
+  // A short bird phrase: a few quick whistles that slide up or down.
+  function birdPhrase(run){
+    const out = panned(run, Math.random()*1.4 - 0.7);
+    const base = 2400 + Math.random()*1800;
+    const notes = 2 + Math.floor(Math.random()*5);
+    const rising = Math.random() < 0.5;
+    let t = ctx.currentTime + 0.02;
+    for(let i=0;i<notes;i++){
+      const dur = 0.05 + Math.random()*0.07;
+      const f0 = base * (0.85 + Math.random()*0.3);
+      const f1 = rising ? f0 * (1.25 + Math.random()*0.4) : f0 * (0.65 + Math.random()*0.2);
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f0, t);
+      osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.05 + Math.random()*0.04, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(out);
+      osc.start(t); osc.stop(t + dur + 0.02);
+      t += dur + 0.03 + Math.random()*0.08;
+    }
+    later(run, () => birdPhrase(run), 1500 + Math.random()*4500);
+  }
+
+  // One cricket: short bursts of 2–4 pulses, with an occasional longer pause.
+  function cricket(run, freq, pan){
+    const out = panned(run, pan);
+    const now = ctx.currentTime + 0.02;
+    const pulses = 2 + Math.floor(Math.random()*3);
+    for(let i=0;i<pulses;i++){
+      const t = now + i*0.05;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq * (0.99 + Math.random()*0.02);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.022, t + 0.006);
+      g.gain.linearRampToValueAtTime(0, t + 0.03);
+      osc.connect(g); g.connect(out);
+      osc.start(t); osc.stop(t + 0.04);
+    }
+    const pause = Math.random() < 0.12 ? 2000 + Math.random()*3000 : 380 + Math.random()*420;
+    later(run, () => cricket(run, freq, pan), pause);
+  }
+
+  function stop(){
+    if(!current || !ctx) return;
+    const run = current;
+    current = null;
+    run.alive = false;
+    const now = ctx.currentTime;
+    run.bus.gain.cancelScheduledValues(now);
+    run.bus.gain.setValueAtTime(run.bus.gain.value, now);
+    run.bus.gain.linearRampToValueAtTime(0, now + 0.8);
+    setTimeout(() => {
+      run.sources.forEach(s => { try{ s.stop(); }catch{} });
+      try{ run.bus.disconnect(); }catch{}
+    }, 900);
+  }
+
+  function start(isNight){
+    if(!ensureCtx()) return false;
+    stop();
+    const bus = ctx.createGain();
+    bus.gain.setValueAtTime(0, ctx.currentTime);
+    bus.gain.linearRampToValueAtTime(1, ctx.currentTime + 1.5);
+    bus.connect(master);
+    const run = { alive:true, bus, sources:[] };
+    current = run;
+    startWind(run);
+    if(isNight){
+      cricket(run, 4300, -0.5);
+      later(run, () => cricket(run, 4750, 0.45), 300);
     } else {
-      showToast('کۆپیکردن پشتگیری نەکراوە لەم وێبگەڕەدا');
+      later(run, () => birdPhrase(run), 400);
+      later(run, () => birdPhrase(run), 2600);
     }
-  }catch(err){
-    if(err && err.name !== 'AbortError'){
-      showToast('کۆپیکردن سەرکەوتوو نەبوو');
-    }
+    return true;
   }
-});
 
-/* ---------- ٣. ژمارەی سەردانکەران (CountAPI) ---------- */
-async function loadVisitCounter(){
-  const el = document.getElementById('visit-counter');
-  if(!el) return;
-  try{
-    // تێبینی: "l4wand-flower-page" ناوێکی گشتییە — باشترە بیگۆڕیت
-    // بۆ ناوێکی تایبەت بە خۆت (وەک دۆمەینەکەت) تاوەکو تێکەڵ نەبێت
-    // بە ژمارەی کەسانی تر کە ئەم داڕشتەیە بەکاردەهێنن.
-    const res = await fetch('https://api.countapi.xyz/hit/l4wand-flower-page/visits');
-    if(!res.ok) throw new Error('bad response');
-    const data = await res.json();
-    if(typeof data.value === 'number'){
-      el.textContent = `👀 ${data.value.toLocaleString('ckb')} کەس سەردانیان کردووە`;
-      el.style.display = '';
-    }
-  }catch(err){
-    el.style.display = 'none';
+  // A sheep's "baa": a buzzy tone with a wobble, shaped by two voice-like filters.
+  function baa(){
+    if(!ensureCtx()) return;
+    const t = ctx.currentTime + 0.02;
+    const dur = 0.75;
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(430, t);
+    osc.frequency.linearRampToValueAtTime(370, t + dur);
+    const vib = ctx.createOscillator();
+    vib.frequency.value = 8;
+    const vibAmt = ctx.createGain();
+    vibAmt.gain.value = 18;
+    vib.connect(vibAmt); vibAmt.connect(osc.frequency);
+
+    const trem = ctx.createOscillator();
+    trem.frequency.value = 11;
+    const tremAmt = ctx.createGain();
+    tremAmt.gain.value = 0.35;
+    const amp = ctx.createGain();
+    amp.gain.value = 0.65;
+    trem.connect(tremAmt); tremAmt.connect(amp.gain);
+
+    const f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 900;  f1.Q.value = 3;
+    const f2 = ctx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 2400; f2.Q.value = 5;
+    const f2Gain = ctx.createGain(); f2Gain.gain.value = 0.5;
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(0.9, t + 0.05);
+    env.gain.setValueAtTime(0.8, t + dur - 0.2);
+    env.gain.linearRampToValueAtTime(0, t + dur);
+
+    osc.connect(amp);
+    amp.connect(f1); f1.connect(env);
+    amp.connect(f2); f2.connect(f2Gain); f2Gain.connect(env);
+    env.connect(master);
+    [osc, vib, trem].forEach(o => { o.start(t); o.stop(t + dur + 0.05); });
   }
-}
-loadVisitCounter();
 
-/* ---------- ٤. دەنگی نەرمی باران لە پاشبنەمادا ---------- */
-let audioCtx = null;
-let ambientNodes = null;
+  return {
+    start,
+    stop,
+    baa,
+    pause(){ if(ctx) ctx.suspend(); },
+    resume(){ if(ctx) ctx.resume(); }
+  };
+})();
+
 let soundOn = false;
-let dropletsActive = false;
-
-function createNoiseBuffer(ctx, duration){
-  const bufferSize = Math.floor(ctx.sampleRate * duration);
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for(let i=0;i<bufferSize;i++){
-    data[i] = Math.random()*2 - 1;
-  }
-  return buffer;
-}
-
-function scheduleRainDroplet(masterGain){
-  if(!dropletsActive || !audioCtx) return;
-
-  const dropBuffer = createNoiseBuffer(audioCtx, 0.05);
-  const dropSource = audioCtx.createBufferSource();
-  dropSource.buffer = dropBuffer;
-
-  const dropFilter = audioCtx.createBiquadFilter();
-  dropFilter.type = 'bandpass';
-  dropFilter.frequency.value = 1400 + Math.random()*3200;
-  dropFilter.Q.value = 6 + Math.random()*4;
-
-  const dropGain = audioCtx.createGain();
-  dropGain.gain.value = 0;
-
-  dropSource.connect(dropFilter);
-  dropFilter.connect(dropGain);
-  dropGain.connect(masterGain);
-
-  const now = audioCtx.currentTime;
-  dropSource.start(now);
-  dropGain.gain.linearRampToValueAtTime(0.08 + Math.random()*0.14, now + 0.004);
-  dropGain.gain.linearRampToValueAtTime(0, now + 0.05 + Math.random()*0.06);
-  dropSource.stop(now + 0.15);
-
-  setTimeout(() => scheduleRainDroplet(masterGain), (isMobile ? 90 : 45) + Math.random()*(isMobile ? 220 : 170));
-}
-
-/* ---------- ٥. خوڕەی گرمە لە دووردا، هەندێک جار بەکاتی هەڕەمەکی ---------- */
-function playThunderRumble(masterGain){
-  if(!audioCtx) return;
-  const duration = 1.8 + Math.random()*1.5;
-  const buffer = createNoiseBuffer(audioCtx, duration);
-  const source = audioCtx.createBufferSource();
-  source.buffer = buffer;
-
-  const lowpass = audioCtx.createBiquadFilter();
-  lowpass.type = 'lowpass';
-  lowpass.frequency.value = 200 + Math.random()*140;
-  lowpass.Q.value = 1.1;
-
-  const thunderGain = audioCtx.createGain();
-  thunderGain.gain.value = 0;
-
-  source.connect(lowpass);
-  lowpass.connect(thunderGain);
-  thunderGain.connect(masterGain);
-
-  const now = audioCtx.currentTime;
-  const peak = 0.32 + Math.random()*0.22;
-  source.start(now);
-  thunderGain.gain.linearRampToValueAtTime(peak, now + 0.15);
-  thunderGain.gain.linearRampToValueAtTime(peak * 0.4, now + duration * 0.5);
-  thunderGain.gain.linearRampToValueAtTime(0, now + duration);
-  source.stop(now + duration + 0.1);
-}
-
-function scheduleThunder(masterGain){
-  if(!dropletsActive || !audioCtx) return;
-  const wait = 14000 + Math.random()*26000; // نزیکەی ١٤ تا ٤٠ چرکە
-  setTimeout(() => {
-    if(!dropletsActive || !audioCtx) return;
-    playThunderRumble(masterGain);
-    scheduleThunder(masterGain);
-  }, wait);
-}
-
-function startAmbientSound(){
-  if(!audioCtx){
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(!AudioCtx) return;
-    audioCtx = new AudioCtx();
-  }
-  if(audioCtx.state === 'suspended') audioCtx.resume();
-
-  const masterGain = audioCtx.createGain();
-  masterGain.gain.value = 0;
-  masterGain.connect(audioCtx.destination);
-  masterGain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 1.5);
-
-  /* نەرمی بارانی بەردەوام (وشوشەی فلتەرکراو) */
-  const rainBuffer = createNoiseBuffer(audioCtx, 3);
-  const rainSource = audioCtx.createBufferSource();
-  rainSource.buffer = rainBuffer;
-  rainSource.loop = true;
-
-  const highpass = audioCtx.createBiquadFilter();
-  highpass.type = 'highpass';
-  highpass.frequency.value = 700;
-
-  const bandpass = audioCtx.createBiquadFilter();
-  bandpass.type = 'bandpass';
-  bandpass.frequency.value = 3200;
-  bandpass.Q.value = 0.5;
-
-  const rainGain = audioCtx.createGain();
-  rainGain.gain.value = 0.12;
-
-  rainSource.connect(highpass);
-  highpass.connect(bandpass);
-  bandpass.connect(rainGain);
-  rainGain.connect(masterGain);
-  rainSource.start();
-
-  /* دڵۆپەکانی باران، هەریەکە بە کاتی هەڕەمەکی */
-  dropletsActive = true;
-  scheduleRainDroplet(masterGain);
-  scheduleThunder(masterGain);
-
-  ambientNodes = { masterGain, rainSource };
-}
-
-function stopAmbientSound(){
-  dropletsActive = false;
-  if(!ambientNodes || !audioCtx) return;
-  const now = audioCtx.currentTime;
-  const source = ambientNodes.rainSource;
-  ambientNodes.masterGain.gain.linearRampToValueAtTime(0, now + 0.8);
-  setTimeout(() => { try{ source.stop(); }catch(e){} }, 900);
-  ambientNodes = null;
-}
-
 const soundBtn = document.getElementById('sound-toggle');
+function updateSoundButton(){
+  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  soundBtn.setAttribute('aria-label', soundOn ? T().soundOff : T().soundOn);
+  soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+  soundBtn.title = T().soundTitle;
+}
 soundBtn.addEventListener('click', () => {
   soundOn = !soundOn;
-  soundBtn.textContent = soundOn ? '🌧️' : '🔇';
-  soundBtn.setAttribute('aria-label', soundOn ? 'کوژاندنەوەی دەنگی باران' : 'کردنەوەی دەنگی باران');
-  if(soundOn){ startAmbientSound(); } else { stopAmbientSound(); }
+  if(soundOn){
+    if(!Sound.start(isDark())) soundOn = false;
+  } else {
+    Sound.stop();
+  }
+  updateSoundButton();
+});
+document.addEventListener('visibilitychange', () => {
+  if(!soundOn) return;
+  if(document.hidden) Sound.pause(); else Sound.resume();
 });
 
-/* ---------- پاراڵاکسی نەرم بۆ گوڵەکە و تۆزەکان ---------- */
-const flowerStage = document.getElementById('flower');
-const pollenLayer = document.getElementById('pollen');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- ڕۆژ و شەو بەپێی کاتی ڕاستەقینەی بینەر ---------- */
+const darkToggleBtn = document.getElementById('dark-toggle');
+const isDark = () => document.body.classList.contains('dark-mode');
+function isNightNow(){
+  const h = new Date().getHours();
+  return h < 6 || h >= 19;   // night from 7 pm to 6 am, visitor's own clock
+}
+function updateDarkButton(){
+  darkToggleBtn.textContent = isDark() ? '☀️' : '🌙';
+  darkToggleBtn.setAttribute('aria-label', isDark() ? T().darkOff : T().darkOn);
+  darkToggleBtn.title = T().darkTitle;
+}
+function applyDarkMode(dark){
+  const changed = dark !== isDark();
+  document.body.classList.toggle('dark-mode', dark);
+  updateDarkButton();
+  if(changed && soundOn) Sound.start(dark);
+}
 
-if(!prefersReducedMotion && window.matchMedia('(hover: hover)').matches){
-  document.addEventListener('mousemove', (e) => {
-    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-    flowerStage.style.transform = `translate(${nx * 6}px, ${ny * 5}px)`;
-    pollenLayer.style.transform = `translate(${nx * -10}px, ${ny * -6}px)`;
-  });
+// The earlier version kept the choice forever in localStorage; clear that old value.
+try{ localStorage.removeItem(THEME_KEY); }catch{}
+
+let manualTheme = storageGet('sessionStorage', THEME_KEY); // 'dark' | 'light' | null
+applyDarkMode(manualTheme ? manualTheme === 'dark' : isNightNow());
+
+darkToggleBtn.addEventListener('click', () => {
+  const dark = !isDark();
+  manualTheme = dark ? 'dark' : 'light';
+  storageSet('sessionStorage', THEME_KEY, manualTheme);
+  applyDarkMode(dark);
+});
+
+// If the page stays open past 6 am or 7 pm, follow the clock (unless the visitor chose).
+setInterval(() => {
+  if(!manualTheme && isNightNow() !== isDark()) applyDarkMode(isNightNow());
+}, 60 * 1000);
+
+/* ---------- زمان: کوردی / ئینگلیزی ---------- */
+const langBtn = document.getElementById('lang-toggle');
+const shareBtn = document.getElementById('share-btn');
+
+function applyLanguage(newLang){
+  lang = newLang;
+  const t = T();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.title = t.docTitle;
+  document.getElementById('page-title').textContent = t.heading;
+  document.getElementById('bio').textContent = (PROFILE.bio && PROFILE.bio[lang]) || '';
+  document.getElementById('newroz-banner').textContent = t.newroz;
+  document.getElementById('hint').textContent = canHover ? t.hintHover : t.hintTouch;
+
+  langBtn.textContent = t.langLabel;
+  langBtn.setAttribute('aria-label', t.langAria);
+  langBtn.setAttribute('lang', lang === 'en' ? 'ckb' : 'en');
+  langBtn.title = t.langTitle;
+  shareBtn.setAttribute('aria-label', t.shareAria);
+  shareBtn.title = t.shareAria;
+
+  updateDarkButton();
+  updateSoundButton();
+  renderPetalIcons();
+
+  if(selectedPetal) showLabel(Number(selectedPetal.dataset.i), t.tapAgain);
+  else hideLabel();
+}
+langBtn.addEventListener('click', () => {
+  const next = lang === 'en' ? 'ckb' : 'en';
+  storageSet('localStorage', LANG_KEY, next);
+  applyLanguage(next);
+});
+
+applyLanguage(lang);
+
+// Fetch the live numbers a moment after the page has drawn.
+setTimeout(loadLiveStats, 1200);
+
+/* ---------- با: جوڵەی ماوس یان پەنجە گوڵەکە و گیاکە بەلادا دەبات ---------- */
+if(!prefersReducedMotion){
+  const pollenLayer = document.getElementById('pollen');
+  const wind = { v:0, target:0, raf:0 };
+  const parallax = { x:0, y:0 };
+  let lastX = null, lastT = 0;
+
+  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+
+  function applyWind(){
+    document.body.style.setProperty('--wind', wind.v.toFixed(3));
+    flowerStage.style.transform =
+      `translate(${parallax.x.toFixed(1)}px, ${parallax.y.toFixed(1)}px) rotate(${(wind.v*5).toFixed(2)}deg)`;
+  }
+  function tick(){
+    wind.v += (wind.target - wind.v) * 0.08;
+    wind.target *= 0.94;
+    applyWind();
+    if(Math.abs(wind.v) > 0.002 || Math.abs(wind.target) > 0.002){
+      wind.raf = requestAnimationFrame(tick);
+    } else {
+      wind.v = 0; wind.target = 0; wind.raf = 0;
+      applyWind();
+    }
+  }
+  function gust(amount){
+    wind.target = clamp(wind.target + amount, -1, 1);
+    if(!wind.raf) wind.raf = requestAnimationFrame(tick);
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if(e.pointerType === 'mouse' && canHover){
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      parallax.x = nx * 6;
+      parallax.y = ny * 5;
+      pollenLayer.style.transform = `translate(${nx * -10}px, ${ny * -6}px)`;
+    }
+    const now = performance.now();
+    if(lastX !== null && now - lastT < 100){
+      const vx = (e.clientX - lastX) / Math.max(8, now - lastT); // px per ms
+      gust(clamp(vx * 0.04, -0.2, 0.2));
+    } else {
+      gust(0);
+    }
+    lastX = e.clientX;
+    lastT = now;
+  }, { passive:true });
+
+  // A gentle breeze now and then, even when nobody moves anything.
+  (function breeze(){
+    setTimeout(() => {
+      if(!document.hidden) gust((Math.random() < 0.5 ? -1 : 1) * (0.25 + Math.random()*0.3));
+      breeze();
+    }, 7000 + Math.random()*8000);
+  })();
 }
 </script>
 </body>
