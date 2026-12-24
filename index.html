@@ -164,8 +164,10 @@
      below can size itself as a % of the flower's own width (cqw)
      instead of a fixed pixel value. ---------- */
   .flower-stage{
-    width:min(440px, 94vw);
-    height:min(440px, 94vw);
+    /* also shrinks on short screens, so the hint below it stays in view */
+    --stage:max(250px, min(440px, 94vw, 100vh - var(--around, 345px)));
+    width:var(--stage);
+    height:var(--stage);
     position:relative;
     z-index:2;
     will-change:transform;
@@ -794,11 +796,30 @@ body.dark-mode .music-note{ color:#F6EDDD; text-shadow: 0 1px 6px rgba(0,0,0,0.6
 /* ==================== Share window: contacts button ==================== */
 .btn-contact{ background:#EAF3E4; color:#3E5A36; }
 
+/* ==================== Winter: no butterfly, frosted grass ==================== */
+body.season-winter .butterfly{ display:none; }
+body.season-winter .grass-blade{ fill:#B3C0B4; }
+body.season-winter .grass-blade:nth-child(3n){ fill:#98A89B; }
+body.season-winter .grass-blade:nth-child(4n){ fill:#C9D3CB; }
+
+/* ==================== Sun and moon: on narrower screens they sit in the top
+   corner opposite the buttons, clear of the title ==================== */
+@media (max-width:900px){
+  .scene-bg .sun{ right:auto; inset-inline-end:22px; top:9px; width:46px; height:46px; }
+}
+body.newroz .flower-stage{ --around:395px; }
+
+/* ==================== The shepherd's black tent; its lamp is lit at night ==================== */
+.tent-light{ opacity:0; transition: opacity 1.5s ease; }
+body.dark-mode .tent-light{ opacity:1; }
+.lamp-glow{ animation: lamp 3.2s ease-in-out infinite; }
+@keyframes lamp{ 0%,100%{ opacity:0.85; } 45%{ opacity:1; } 60%{ opacity:0.75; } }
+
 /* ---------- For people who turn off motion in their system settings ---------- */
 @media (prefers-reduced-motion: reduce){
   .flower-swing, .night-star, .firefly{ animation:none !important; }
   .butterfly, .pollen, .weather-layer{ display:none; }
-  .flame, .fire-glow, .spark, .new-badge{ animation:none !important; }
+  .flame, .fire-glow, .spark, .new-badge, .lamp-glow{ animation:none !important; }
 }
 </style>
 </head>
@@ -876,6 +897,18 @@ body.dark-mode .music-note{ color:#F6EDDD; text-shadow: 0 1px 6px rgba(0,0,0,0.6
       <circle class="tree-leaf light" cx="0" cy="345" r="58"/>
     </g>
 
+    <!-- rashmal, the black goat-hair tent (placed by JS so every screen shows it) -->
+    <g class="tent-spot">
+      <ellipse cx="0" cy="2" rx="122" ry="7" fill="rgba(0,0,0,0.16)"/>
+      <path d="M-78,-76 L-128,3 M78,-76 L128,3" stroke="#8A7258" stroke-width="1.6"/>
+      <path d="M-100,0 L-84,-72 Q-60,-84 -40,-108 Q-20,-92 0,-94 Q20,-92 40,-108 Q60,-84 84,-72 L100,0 Z" fill="#2B2430"/>
+      <path d="M-84,-72 Q-60,-84 -40,-108 Q-20,-92 0,-94 Q20,-92 40,-108 Q60,-84 84,-72 Q0,-58 -84,-72 Z" fill="#3D3443"/>
+      <path d="M-40,-108 L-40,-116 M40,-108 L40,-116" stroke="#7B5434" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-91,-40 L-38,-40 M38,-40 L91,-40" stroke="#B8372E" stroke-width="5"/>
+      <path d="M-91,-33 L-38,-33 M38,-33 L91,-33" stroke="#E8B04B" stroke-width="2"/>
+      <path d="M-30,0 L-24,-62 Q0,-70 24,-62 L30,0 Z" fill="#17121B"/>
+    </g>
+
     <!-- the flock: grazing sheep and a lamb (drawn by JS); click one -->
     <g id="flock"></g>
 
@@ -947,6 +980,16 @@ body.dark-mode .music-note{ color:#F6EDDD; text-shadow: 0 1px 6px rgba(0,0,0,0.6
       </radialGradient>
     </defs>
     <g id="newroz-fire" class="newroz-fire"></g>
+    <!-- lamplight in the tent: in this layer so the night filter doesn't dim it -->
+    <g class="tent-spot">
+      <g class="tent-light">
+        <g class="lamp-glow">
+          <circle cx="0" cy="-30" r="95" fill="url(#fireGlow)" opacity="0.55"/>
+          <path d="M-30,0 L-24,-62 Q0,-70 24,-62 L30,0 Z" fill="#FFB347" opacity="0.8"/>
+          <circle cx="0" cy="-46" r="7" fill="#FFF3C4"/>
+        </g>
+      </g>
+    </g>
   </svg>
 </div>
 
@@ -985,13 +1028,13 @@ body.dark-mode .music-note{ color:#F6EDDD; text-shadow: 0 1px 6px rgba(0,0,0,0.6
   <div class="stem"></div>
   <div class="leaf left"></div>
   <div class="leaf right"></div>
-  <div class="petal" data-i="0" tabindex="0"><div class="petal-icon empty" id="icon-0">+</div></div>
-  <div class="petal" data-i="1" tabindex="0"><div class="petal-icon empty" id="icon-1">+</div></div>
-  <div class="petal" data-i="2" tabindex="0"><div class="petal-icon empty" id="icon-2">+</div></div>
-  <div class="petal" data-i="3" tabindex="0"><div class="petal-icon empty" id="icon-3">+</div></div>
-  <div class="petal" data-i="4" tabindex="0"><div class="petal-icon empty" id="icon-4">+</div></div>
-  <div class="petal" data-i="5" tabindex="0"><div class="petal-icon empty" id="icon-5">+</div></div>
-  <div class="petal" data-i="6" tabindex="0"><div class="petal-icon empty" id="icon-6">+</div></div>
+  <a class="petal" data-i="0" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-0">+</div></a>
+  <a class="petal" data-i="1" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-1">+</div></a>
+  <a class="petal" data-i="2" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-2">+</div></a>
+  <a class="petal" data-i="3" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-3">+</div></a>
+  <a class="petal" data-i="4" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-4">+</div></a>
+  <a class="petal" data-i="5" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-5">+</div></a>
+  <a class="petal" data-i="6" target="_blank" rel="noopener" draggable="false"><div class="petal-icon empty" id="icon-6">+</div></a>
   <div class="flower-center"></div>
  </div>
  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
@@ -1091,7 +1134,7 @@ const STRINGS = {
     progressAll: n => `${kuNum(n)} هەژمار، لە یەک گوڵدا`,
     progressSome: (f, n) => `${kuNum(f)} لە ${kuNum(n)} هەژمار ئامادەن`,
     hintHover: 'ماوس بخەرە سەر پەڵێک بۆ ناسینی · کرتە بکە بۆ کردنەوە',
-    hintTouch: 'جارێک دەستی لێبدە بۆ ناسین · دووجار بۆ کردنەوە',
+    hintTouch: 'دەستی لێبدە بۆ ناسین · دووبارە لێیبدە بۆ کردنەوە',
     tapAgain: 'جارێکی تر دەستی لێبدە بۆ کردنەوە',
     opening: 'دەکرێتەوە…',
     openAria: (p, h) => `کردنەوەی ${p}، ${h}`,
@@ -1275,15 +1318,14 @@ function renderPetalIcons(){
       el.style.background = p.bg || '';
       petal.style.setProperty('--brand', p.accent || '#E8829F');
       petal.classList.remove('is-empty');
-      petal.setAttribute('role', 'link');
+      if(acc.url !== '#') petal.href = acc.url;
       petal.setAttribute('aria-label',
         T().openAria(platformName(acc.key), acc.handle) + (fresh ? ` (${T().newBadge})` : ''));
     } else {
       el.textContent = '+';
       el.classList.add('empty');
       petal.classList.add('is-empty');
-      petal.removeAttribute('role');
-      petal.setAttribute('tabindex', '-1');
+      petal.removeAttribute('href');
       petal.setAttribute('aria-hidden', 'true');
     }
   });
@@ -1624,7 +1666,7 @@ document.getElementById('flock').innerHTML = FLOCK.map(sheepMarkup).join('');
 /* ---------- The herd: by day they wander and graze, at night they go home ----------
    Each animal walks to a spot, grazes there a while, then picks a new spot near the
    others. The shepherd stays close to his flock. When night falls (dark mode) they all
-   walk off to the right, home; in the morning they walk back in.
+   go home: the sheep off to the right, the shepherd into his tent; in the morning they return.
    They only use the part of the meadow the screen actually shows, so on a phone
    they stay in view instead of standing off-screen. */
 const Herd = (() => {
@@ -1651,13 +1693,14 @@ const Herd = (() => {
     const pad = narrow ? 28 : 70;
     // on a phone the hint sits over the middle of the meadow, so the herd grazes below it
     return { min: Math.max(30, 600 - half + pad), max: Math.min(1170, 600 + half - pad),
-             exit: 600 + half + 140, narrow,
+             exit: 600 + half + 140, edge: 600 + half + (narrow ? 45 : 75), narrow,
+             tent: narrow ? { x: 600 + half - 56, y: 566, s: 0.46 } : { x: 600 + half - 135, y: 534, s: 1 },
              top: narrow ? 642 : 552, bottom: narrow ? 690 : 648 };
   }
 
   // Further down the meadow = nearer = a little bigger.
   function scaleAt(a, v){
-    const depth = 0.8 + (a.y - v.top) / (v.bottom - v.top) * 0.35;
+    const depth = Math.max(0.62, 0.8 + (a.y - v.top) / (v.bottom - v.top) * 0.35);
     return a.size * depth * (v.narrow ? 0.6 : 1);
   }
 
@@ -1696,8 +1739,16 @@ const Herd = (() => {
     }
   }
 
+  function placeTent(){
+    const { tent } = view();
+    document.querySelectorAll('.tent-spot').forEach(g =>
+      g.setAttribute('transform', `translate(${tent.x.toFixed(1)},${tent.y}) scale(${tent.s})`));
+  }
+
   function place(){
     const v = view();
+    placeTent();
+    all.forEach(a => { a.pending = null; a.el.classList.remove('walking'); });
     all.forEach(a => {
       a.el.style.display = (!v.narrow || a.phone) && !night ? '' : 'none';
       a.x = a.tx = rand(v.min, v.max);
@@ -1719,7 +1770,7 @@ const Herd = (() => {
       if(a.state === 'walk'){
         const dx = a.tx - a.x, dy = a.ty - a.y;
         const dist = Math.hypot(dx, dy);
-        const step = SPEED[a.kind] * (night ? 1.4 : 1) * dt; // a calm walk home, not a run
+        const step = SPEED[a.kind] * (night ? 1.4 : a.x > v.max ? 1.8 : 1) * dt; // calm; a bit brisker while coming into view
         if(dist <= step){
           a.x = a.tx; a.y = a.ty;
           a.state = 'idle';
@@ -1774,23 +1825,26 @@ const Herd = (() => {
         [...sheep, shepherd].forEach((a, k) => {
           a.home = false;
           if(a.state === 'walk'){ a.state = 'idle'; a.el.classList.remove('walking'); }
-          a.pending = { x: v.exit + rand(0, 90) + k * 14, y: a.y };
+          // the shepherd goes into his tent, the sheep on to their fold beyond it
+          a.pending = a === shepherd ? { x: v.tent.x, y: v.tent.y + 3 }
+                                     : { x: v.exit + rand(0, 90) + k * 14, y: a.y };
           a.wait = k * rand(1.1, 1.8) + rand(0, 0.6);
         });
       } else {
-        // Morning: the shepherd comes first and the sheep trickle in after him.
+        // Morning: the shepherd steps out of his tent and the sheep trickle in.
         [shepherd, ...sheep].forEach((a, k) => {
           const atHome = a.el.style.display === 'none';
           a.home = false;
           a.el.style.display = '';
           if(atHome){
-            a.x = v.exit + rand(0, 60);
+            if(a === shepherd){ a.x = v.tent.x; a.y = v.tent.y + 3; }
+            else a.x = v.edge;
             a.state = 'idle';
             draw(a, v);
           }
           a.pending = { x: rand(v.min, v.max),
                         y: a === shepherd ? rand(v.top + 25, v.bottom - 10) : rand(v.top, v.bottom) };
-          a.wait = atHome ? k * rand(1.2, 2) : 0;
+          a.wait = atHome ? k * rand(0.7, 1.1) : 0;
         });
       }
     },
@@ -1799,7 +1853,8 @@ const Herd = (() => {
       if(shepherd.state === 'walk'){ shepherd.state = 'idle'; shepherd.el.classList.remove('walking'); }
       shepherd.wait = ms / 1000 + 2;
     },
-    place
+    place,
+    placeTent
   };
 })();
 
@@ -1807,6 +1862,7 @@ const Herd = (() => {
 let herdResizeTimer = null;
 let herdLastWidth = window.innerWidth;
 window.addEventListener('resize', () => {
+  Herd.placeTent();
   clearTimeout(herdResizeTimer);
   herdResizeTimer = setTimeout(() => {
     if(Math.abs(window.innerWidth - herdLastWidth) > 80){
@@ -1958,8 +2014,8 @@ const STAT_SOURCES = {
     const d = await getJSON(`https://api.github.com/users/${encodeURIComponent(user)}`);
     if(typeof d.public_repos !== 'number') return null;
     return {
-      ckb: `📦 ${kuNum(d.public_repos)} پرۆژە · ${kuNum(d.followers)} شوێنکەوتوو`,
-      en:  `📦 ${d.public_repos} repos · ${d.followers} followers`
+      ckb: `📦 ${kuNum(d.public_repos)} پرۆژە` + (d.followers ? ` · ${kuNum(d.followers)} شوێنکەوتوو` : ''),
+      en:  `📦 ${d.public_repos} repos` + (d.followers ? ` · ${d.followers} followers` : '')
     };
   }
 };
@@ -1976,7 +2032,7 @@ async function loadLiveStats(){
     if(!acc || !STAT_SOURCES[acc.key]) continue;
     const user = usernameFromUrl(acc.url);
     if(!user) continue;
-    const cacheKey = `gull-stats2-${acc.key}-${user}`;
+    const cacheKey = `gull-stats3-${acc.key}-${user}`;
     try{
       const cached = JSON.parse(storageGet('sessionStorage', cacheKey) || 'null');
       if(cached && Date.now() - cached.t < STATS_TTL){
@@ -2123,6 +2179,9 @@ document.querySelectorAll('.petal').forEach(petal => {
 
   petal.addEventListener('click', (e) => {
     if(!accounts[i]) return;
+    // Ctrl/Shift/Cmd-click: leave it to the browser, like any other link
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); // we open it ourselves, after the animation
     const touchLike = e.pointerType ? e.pointerType !== 'mouse' : !canHover;
     if(!touchLike || selectedPetal === petal){
       openPetal(petal);
@@ -2131,6 +2190,7 @@ document.querySelectorAll('.petal').forEach(petal => {
     }
   });
   petal.addEventListener('keydown', (e) => {
+    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if(e.key === 'Enter' || e.key === ' '){
       e.preventDefault();
       openPetal(petal);
